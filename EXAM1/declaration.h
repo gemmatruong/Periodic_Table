@@ -15,14 +15,16 @@
 //9. yearDiscovered – an int datatype
 //10. Discoverers – a C - string of 100 characters
 
+#include "input.h"
+
 struct ChemistryElement
 {
 	int atomicNumber = 0;
-	int atomicMass = 0;
-	char symbol[3] = "oo";
-	char name[25] = "null";
-	int standardState = 0;
-	int chemicalGroupBlock = 0;
+	double atomicMass = 0;
+	char symbol[3] = "--";
+	char name[25] = "unknown";
+	int standardState = 0;//0 unkown, 1 solid, 2 gas, 
+	int chemicalGroupBlock = 0;// 11 chem group block
 	double meltingPoint = 0;
 	double boilingPoint = 0;
 	int yearDiscovered = 0;

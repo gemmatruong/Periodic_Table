@@ -17,6 +17,9 @@
 
 #include "input.h"
 
+char menuOption();
+
+
 struct ChemistryElement
 {
 	int atomicNumber = 0;
@@ -35,4 +38,6 @@ struct ChemistryElement
 
 void vectorMenu();
 void BinaryMenu();
+void allElementsDisplay(ifstream&);
+
 void dinamicArrayMenu();

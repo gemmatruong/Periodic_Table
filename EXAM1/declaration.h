@@ -16,6 +16,7 @@
 //10. Discoverers – a C - string of 100 characters
 
 #include "input.h"
+
 char menuOption();
 
 
@@ -37,4 +38,6 @@ struct ChemistryElement
 
 void vectorMenu();
 void BinaryMenu();
+void allElementsDisplay(ifstream&);
+
 void dinamicArrayMenu();

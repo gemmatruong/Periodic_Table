@@ -16,6 +16,8 @@
 //10. Discoverers – a C - string of 100 characters
 
 #include "input.h"
+char menuOption();
+
 
 struct ChemistryElement
 {

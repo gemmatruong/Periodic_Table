@@ -21,7 +21,7 @@ int main()
 		case 'A': BinaryMenu(); break;
 		case 'B': dinamicArrayMenu(); break;
 		case 'C': vectorMenu(); break;
-		default: cout << "\t\tERROR - Invalid option. Please re-enter."; break;
+		default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
 		}
 		cout << "\n";
 		system("pause");

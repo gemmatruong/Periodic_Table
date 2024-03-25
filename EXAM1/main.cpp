@@ -9,38 +9,81 @@ using namespace std;
 void output(ChemistryElement* periodicTable, int size);
 void input(ChemistryElement* periodicTable, int size);
 
+char menuOption();
+
 int main()
 {
-	int size = inputInteger("\n\tEspecefy the number of elements", true);
-	ChemistryElement* periodicTable = new ChemistryElement[size];
+	do
+	{
+		switch (menuOption())
+		{
+		case 'X': exit(1); break;
+		case 'A': BinaryMenu(); break;
+		case 'B': dinamicArrayMenu(); break;
+		case 'C': vectorMenu(); break;
+		default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
+		}
+		cout << "\n";
+		system("pause");
+	} while (true);
 
-	fstream outfile;
-	string fileN = inputString("\n\tEnter the binary file name to write: ",false) ;
-	outfile.open(fileN, ios::out | ios::binary);
+	return EXIT_SUCCESS;
 
-	input(periodicTable, size);
-	outfile.write(reinterpret_cast<char*>(periodicTable), sizeof(ChemistryElement)*size);
 
-	cout << "\n!!!FILE HAS BEEN WRITEN WITH THE NAME: "<<fileN;
-	outfile.close();
 
-	outfile.open(fileN, ios::in | ios::binary);
-	
-	ChemistryElement* newTable = new ChemistryElement[size];
 
-	outfile.read(reinterpret_cast<char*>(newTable), sizeof(ChemistryElement) * size);
+	//int size = inputInteger("\n\tSpecify the number of elements", true);
+	//ChemistryElement* periodicTable = new ChemistryElement[size];
 
-	output(newTable, size);
-	outfile.close();
+	//fstream outfile;
+	//string fileN = inputString("\n\tEnter the binary file name to write: ",false) ;
+	//outfile.open(fileN, ios::out | ios::binary);
 
-	
-	delete[] periodicTable;
-	delete[] newTable;
-	BinaryMenu();
-	vectorMenu();
-	dinamicArrayMenu();
-	return 0;
+	//input(periodicTable, size);
+	//outfile.write(reinterpret_cast<char*>(periodicTable), sizeof(ChemistryElement)*size);
+
+	//cout << "\n!!!FILE HAS BEEN WRITEN WITH THE NAME: "<<fileN;
+	//outfile.close();
+
+	//outfile.open(fileN, ios::in | ios::binary);
+	//
+	//ChemistryElement* newTable = new ChemistryElement[size];
+
+	//outfile.read(reinterpret_cast<char*>(newTable), sizeof(ChemistryElement) * size);
+
+	//output(newTable, size);
+	//outfile.close();
+
+	//
+	//delete[] periodicTable;
+	//delete[] newTable;
+	//BinaryMenu();
+	//vectorMenu();
+	//dinamicArrayMenu();
 }
+
+
+char menuOption()
+{
+	system("cls");
+	cout << "\n\tThe periodic table, also known as the periodic table of the elements, arranges the chemical";
+	cout << "\n\telements into rows and columns. It is an organizing icon of chemistry and is widely used in";
+	cout << "\n\tphysics and other sciences. It s a depiction of the periodic law, which says that when the";
+	cout << "\n\telements are arranged in order of their atomic numbers an approximate recurrence of their";
+	cout << "\n\tproperties is evident.";
+
+	cout << "\n\n\tCMPR121: Exam#1 - Periodic Table of Elements by Armando Orozco, Thi Truong, add your names (04/03/24)";
+	cout << "\n\t" << string(90, char(205));
+	cout << "\n\tA. Advance Binary File Opertions (Chapter12 - 50 pts)";
+	cout << "\n\tB. Dynamic Allocate Array (Chapter9 - 25 pts)";
+	cout << "\n\tC. Vector Array (Chapter7 - 25 pts)";
+	cout << "\n\t" << string(90, char(196));
+	cout << "\n\tX. Exit";
+	cout << "\n\t" << string(90, char(205)) << "\n";
+
+	return toupper(inputChar("\n\tOption: ", "ABCR"));
+}
+
 
 void output(ChemistryElement* periodicTable, int size) {
 	for (int i = 0; i < size; i++) {

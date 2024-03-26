@@ -17,9 +17,6 @@
 
 #include "input.h"
 
-char menuOption();
-
-
 struct ChemistryElement
 {
 	int atomicNumber = 0;
@@ -35,9 +32,17 @@ struct ChemistryElement
 
 };
 
+//menu
+void output(ChemistryElement* periodicTable, int size);
+void input(ChemistryElement* periodicTable, int size);
+char menuOption();
 
-void vectorMenu();
-void BinaryMenu();
+//binary file functions
 void allElementsDisplay(ifstream&);
+void BinaryMenu();
 
+//vector array
+void vectorMenu();
+
+//dinamic array
 void dinamicArrayMenu();

@@ -1,7 +1,48 @@
-//made by: 
+//made by: Armando Orozco
 //here goes the code for the vector part
 #include "declaration.h"
 
-void vectorMenu() {
+void vectorMenu() 
+{
+	do
+	{
+		cls();
+		cout << "\n\t\t\tPERIODIC TABLE OF ELEMENTS BY ATOMIC NUMBER";
+		cout << LIGHT_YELLOW + "\n\t[  1]                                                                                " + LIGHT_RED + "[  2]";
+		cout << BLUE + "\n\t[  3]" + RED + "[  4]                                                  " + DARK_BLUE + "[  5]" + LIGHT_YELLOW + "[  6][  7][  8]" + LIGHT_GRAY + "[  9]" + LIGHT_RED + "[ 10]";
+		cout << BLUE + "\n\t[ 11]" + RED + "[ 12]                                                  " + GREEN + "[ 13]" + DARK_BLUE + "[ 14][ 15]" + LIGHT_YELLOW + "[ 16]" + LIGHT_GRAY + "[ 17]" + LIGHT_RED + "[ 18]";
+		cout << BLUE + "\n\t[ 19]" + RED + "[ 20]" + PURPLE + "[ 21][ 22][ 23][ 24][ 25][ 26][ 27][ 28][ 29][ 30]" + GREEN + "[ 31]" + DARK_BLUE + "[ 32][ 33]" + LIGHT_YELLOW + "[ 34]" + LIGHT_GRAY + "[ 35]" + LIGHT_RED + "[ 36]";
+		cout << BLUE + "\n\t[ 37]" + RED + "[ 38]" + PURPLE + "[ 39][ 40][ 41][ 42][ 43][ 44][ 45][ 46][ 47][ 48]" + GREEN + "[ 49][ 50]" + DARK_BLUE + "[ 51][ 52]" + LIGHT_GRAY + "[ 53]" + LIGHT_RED + "[ 54]";
+		cout << BLUE + "\n\t[ 55]" + RED + "[ 56]  " + RESET + "*  " + PURPLE + "[ 72][ 73][ 74][ 75][ 76][ 77][ 78][ 79][ 80]" + GREEN + "[ 81][ 82][ 83][ 84][ 85]" + LIGHT_RED + "[ 86]";
+		cout << BLUE + "\n\t[ 87]" + RED + "[ 88]  " + RESET + "** " + PURPLE + "[104][105][106][107][108][109]" + GRAY + "[110][111][112][113][114][115][116][117][118]";
+		cout << "\n";
+		cout << "\n\t            " + RESET + "*  " + DARK_BLUE + "[ 57][ 58][ 59][ 60][ 61][ 62][ 63][ 64][ 65][ 66][ 67][ 68][ 69][ 70][ 71]";
+		cout << "\n\t            " + RESET + "** " + YELLOW + "[ 89][ 90][ 91][ 92][ 93][ 94][ 95][ 96][ 97][ 98][ 99][100][101][102][103]";
+		cout << RESET + "\n\tVector (array) Menu";
+		cout << "\n\t" << string(75, char(205));
+		cout << "\n\t1. Read and store ALL elements from binary file inot the unsorted vector (array)";
+		cout << "\n\t2. Display ALL elements from the vector";
+		cout << "\n\t3. Search and update an element by Name from the vector";
+		cout << "\n\t4. Write ALL elemenmts from the vector into the binary file";
+		cout << "\n\t" << string(75, char(196));
+		cout << "\n\t0. return to main menu";
+		cout << "\n\t" << string(75, char(205));
+
+		switch (inputInteger("\n\tOption: ", 0, 3))
+		{
+		case 0: return;
+		case 1://read and store
+			break;
+		case 2://Display
+			break;
+		case 3://Search and Update 
+			break;
+		case 4://write into the binary file 
+			break;
+		default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
+		}
+
+		system("pause");
+	} while (true);
 	return;
 }

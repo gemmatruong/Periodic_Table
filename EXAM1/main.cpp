@@ -6,10 +6,6 @@
 #include<iostream>
 
 using namespace std;
-void output(ChemistryElement* periodicTable, int size);
-void input(ChemistryElement* periodicTable, int size);
-
-char menuOption();
 
 int main()
 {
@@ -29,44 +25,57 @@ int main()
 
 	return EXIT_SUCCESS;
 
+	{
 
 
+		//int size = inputInteger("\n\tSpecify the number of elements", true);
+		//ChemistryElement* periodicTable = new ChemistryElement[size];
 
-	//int size = inputInteger("\n\tSpecify the number of elements", true);
-	//ChemistryElement* periodicTable = new ChemistryElement[size];
+		//fstream outfile;
+		//string fileN = inputString("\n\tEnter the binary file name to write: ",false) ;
+		//outfile.open(fileN, ios::out | ios::binary);
 
-	//fstream outfile;
-	//string fileN = inputString("\n\tEnter the binary file name to write: ",false) ;
-	//outfile.open(fileN, ios::out | ios::binary);
+		//input(periodicTable, size);
+		//outfile.write(reinterpret_cast<char*>(periodicTable), sizeof(ChemistryElement)*size);
 
-	//input(periodicTable, size);
-	//outfile.write(reinterpret_cast<char*>(periodicTable), sizeof(ChemistryElement)*size);
+		//cout << "\n!!!FILE HAS BEEN WRITEN WITH THE NAME: "<<fileN;
+		//outfile.close();
 
-	//cout << "\n!!!FILE HAS BEEN WRITEN WITH THE NAME: "<<fileN;
-	//outfile.close();
+		//outfile.open(fileN, ios::in | ios::binary);
+		//
+		//ChemistryElement* newTable = new ChemistryElement[size];
 
-	//outfile.open(fileN, ios::in | ios::binary);
-	//
-	//ChemistryElement* newTable = new ChemistryElement[size];
+		//outfile.read(reinterpret_cast<char*>(newTable), sizeof(ChemistryElement) * size);
 
-	//outfile.read(reinterpret_cast<char*>(newTable), sizeof(ChemistryElement) * size);
+		//output(newTable, size);
+		//outfile.close();
 
-	//output(newTable, size);
-	//outfile.close();
-
-	//
-	//delete[] periodicTable;
-	//delete[] newTable;
-	//BinaryMenu();
-	//vectorMenu();
-	//dinamicArrayMenu();
+		//
+		//delete[] periodicTable;
+		//delete[] newTable;
+		//BinaryMenu();
+		//vectorMenu();
+		//dinamicArrayMenu();
+	}
 }
 
 
 char menuOption()
 {
 	system("cls");
-	cout << "\n\tThe periodic table, also known as the periodic table of the elements, arranges the chemical";
+	cout << "\n\t\t\tPERIODIC TABLE OF ELEMENTS BY ATOMIC NUMBER";
+	cout << LIGHT_YELLOW + "\n\t[  H]                                                                                "                                                                                                                                      + LIGHT_RED + "[ He]";
+	cout << BLUE + "\n\t[ Li]" + RED + "[ Be]                                                  "                                                                       + DARK_BLUE + "[  B]"      + LIGHT_YELLOW + "[  C][  N][  O]" + LIGHT_GRAY + "[  F]" + LIGHT_RED + "[ Ne]";
+	cout << BLUE + "\n\t[ Na]" + RED + "[ Mg]                                                  "                                 + GREEN + "[ Al]"                     + DARK_BLUE + "[ Si]"      + LIGHT_YELLOW + "[  P][  S]"      + LIGHT_GRAY + "[ Cl]" + LIGHT_RED + "[ Ar]";
+	cout << BLUE + "\n\t[  K]" + RED + "[ Ca]"                   + PURPLE + "[ Sc][ Ti][  V][ Cr][ Mn][ Fe][ Co][ Ni][ Cu][ Zn]" + GREEN + "[ Ga]"                     + DARK_BLUE + "[ Ge][ As]" + LIGHT_YELLOW + "[ Se]"           + LIGHT_GRAY + "[ Br]" + LIGHT_RED + "[ Kr]";
+	cout << BLUE + "\n\t[ Rb]" + RED + "[ Sr]"                   + PURPLE + "[  Y][ Zr][ Nb][ Mo][ Tc][ Ru][ Rh][ Pd][ Ag][ Cd]" + GREEN + "[ In][ Sn]"                + DARK_BLUE + "[ Sb][ Te]"                                    + LIGHT_GRAY + "[  I]" + LIGHT_RED + "[ Xe]";
+	cout << BLUE + "\n\t[ Cs]" + RED + "[ Ba]  " + RESET + "*  " + PURPLE + "[ Hf][ Ta][  W][ Re][ Os][ Ir][ Pt][ Au][ Hg]"      + GREEN + "[ Tl][ Pb][ Bi][ Po][ At]"                                                                                      + LIGHT_RED + "[ Rn]";
+	cout << BLUE + "\n\t[ Fr]" + RED + "[ Ra]  " + RESET + "** " + PURPLE + "[ Rf][ Db][ Sg][ Bh][ Hs]" + GRAY + "[ Mt][ Ds][ Rg][ Cn][ Nh][ Fl][ Mc][ Lv][ Ts][ Og]";
+	cout << "\n";
+	cout << "\n\t            " + RESET + "*  " + DARK_BLUE + "[ La][ Ce][ Pr][ Nd][ Pm][ Sm][ Eu][ Gd][ Tb][ Dy][ Ho][ Er][ Tm][ Yb][ Lu]";
+	cout << "\n\t            " + RESET + "** " + YELLOW +    "[ Ac][ Th][ Pa][  U][ Np][ Pu][ Am][ Cm][ Bk][ Cf][ Es][ Fm][ Md][ No][ Lr]";
+
+	cout << RESET + "\n\n\tThe periodic table, also known as the periodic table of the elements, arranges the chemical";
 	cout << "\n\telements into rows and columns. It is an organizing icon of chemistry and is widely used in";
 	cout << "\n\tphysics and other sciences. It s a depiction of the periodic law, which says that when the";
 	cout << "\n\telements are arranged in order of their atomic numbers an approximate recurrence of their";
@@ -107,8 +116,8 @@ void input(ChemistryElement* periodicTable, int size)
 	for (int i = 0; i < size; i++) {
 		periodicTable[i].atomicNumber = inputInteger("\n\tAtomic Number:", true);
 		periodicTable[i].atomicMass = inputInteger("\n\tAtomic mass:", true);
-		strncpy_s(periodicTable[i].symbol, inputString("\n\tSymbol:", false).c_str(),2);
-		strncpy_s(periodicTable[i].name, inputString("\n\tSymbol:", false).c_str(),24);
+		strncpy_s(periodicTable[i].symbol, inputString("\n\tSymbol:", false).c_str(), 2);
+		strncpy_s(periodicTable[i].name, inputString("\n\tSymbol:", false).c_str(), 24);
 		periodicTable[i].standardState = inputInteger("\n\tStandar state:", true);
 		periodicTable[i].chemicalGroupBlock = inputInteger("\n\tGroup block:", true);
 		periodicTable[i].meltingPoint = inputDouble("\n\tMelting point:", true);

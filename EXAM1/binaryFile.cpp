@@ -1,13 +1,13 @@
+// made by : Thi Truong
 #include"declaration.h"
 #include <fstream>;
 
-void allElementsDisplay(ifstream&);
 
 void BinaryMenu() 
 {
 	do
 	{
-		system("cls");
+		cls();
 		cout << "\n\tAdvance Binary File Opertions Menu";
 		cout << "\n\t" << string(75, char(205));
 		cout << "\n\t1. Read and Display All elements from binary file";

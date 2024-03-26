@@ -64,18 +64,18 @@ char menuOption()
 {
 	system("cls");
 	cout << "\n\t\t\tPERIODIC TABLE OF ELEMENTS BY ATOMIC NUMBER";
-	cout << "\n\t[  1]                                                                                [  2]";
-	cout << "\n\t[  3][  4]                                                  [  5][  6][  7][  8][  9][ 10]";
-	cout << "\n\t[ 11][ 12]                                                  [ 13][ 14][ 15][ 16][ 17][ 18]";
-	cout << "\n\t[ 19][ 20][ 21][ 22][ 23][ 24][ 25][ 26][ 27][ 28][ 29][ 30][ 31][ 32][ 33][ 34][ 35][ 36]";
-	cout << "\n\t[ 37][ 38][ 39][ 40][ 41][ 42][ 43][ 44][ 45][ 46][ 47][ 48][ 49][ 50][ 51][ 52][ 53][ 54]";
-	cout << "\n\t[ 55][ 56]  *  [ 72][ 73][ 74][ 75][ 76][ 77][ 78][ 79][ 80][ 81][ 82][ 83][ 84][ 85][ 86]";
-	cout << "\n\t[ 87][ 88]  ** [104][105][106][107][108][109][110][111][112][113][114][115][116][117][118]";
+	cout << LIGHT_YELLOW + "\n\t[  H]                                                                                "                                                                                                                                      + LIGHT_RED + "[ He]";
+	cout << BLUE + "\n\t[ Li]" + RED + "[ Be]                                                  "                                                                       + DARK_BLUE + "[  B]"      + LIGHT_YELLOW + "[  C][  N][  O]" + LIGHT_GRAY + "[  F]" + LIGHT_RED + "[ Ne]";
+	cout << BLUE + "\n\t[ Na]" + RED + "[ Mg]                                                  "                                 + GREEN + "[ Al]"                     + DARK_BLUE + "[ Si]"      + LIGHT_YELLOW + "[  P][  S]"      + LIGHT_GRAY + "[ Cl]" + LIGHT_RED + "[ Ar]";
+	cout << BLUE + "\n\t[  K]" + RED + "[ Ca]"                   + PURPLE + "[ Sc][ Ti][  V][ Cr][ Mn][ Fe][ Co][ Ni][ Cu][ Zn]" + GREEN + "[ Ga]"                     + DARK_BLUE + "[ Ge][ As]" + LIGHT_YELLOW + "[ Se]"           + LIGHT_GRAY + "[ Br]" + LIGHT_RED + "[ Kr]";
+	cout << BLUE + "\n\t[ Rb]" + RED + "[ Sr]"                   + PURPLE + "[  Y][ Zr][ Nb][ Mo][ Tc][ Ru][ Rh][ Pd][ Ag][ Cd]" + GREEN + "[ In][ Sn]"                + DARK_BLUE + "[ Sb][ Te]"                                    + LIGHT_GRAY + "[  I]" + LIGHT_RED + "[ Xe]";
+	cout << BLUE + "\n\t[ Cs]" + RED + "[ Ba]  " + RESET + "*  " + PURPLE + "[ Hf][ Ta][  W][ Re][ Os][ Ir][ Pt][ Au][ Hg]"      + GREEN + "[ Tl][ Pb][ Bi][ Po][ At]"                                                                                      + LIGHT_RED + "[ Rn]";
+	cout << BLUE + "\n\t[ Fr]" + RED + "[ Ra]  " + RESET + "** " + PURPLE + "[ Rf][ Db][ Sg][ Bh][ Hs]" + GRAY + "[ Mt][ Ds][ Rg][ Cn][ Nh][ Fl][ Mc][ Lv][ Ts][ Og]";
 	cout << "\n";
-	cout << "\n\t            *  [ 57][ 58][ 59][ 60][ 61][ 62][ 63][ 64][ 65][ 66][ 67][ 68][ 69][ 70][ 71]";
-	cout << "\n\t            ** [ 89][ 90][ 91][ 92][ 93][ 94][ 95][ 96][ 97][ 98][ 99][100][101][102][103]";
-	
-	cout << "\n\n\tThe periodic table, also known as the periodic table of the elements, arranges the chemical";
+	cout << "\n\t            " + RESET + "*  " + DARK_BLUE + "[ La][ Ce][ Pr][ Nd][ Pm][ Sm][ Eu][ Gd][ Tb][ Dy][ Ho][ Er][ Tm][ Yb][ Lu]";
+	cout << "\n\t            " + RESET + "** " + YELLOW +    "[ Ac][ Th][ Pa][  U][ Np][ Pu][ Am][ Cm][ Bk][ Cf][ Es][ Fm][ Md][ No][ Lr]";
+
+	cout << RESET + "\n\n\tThe periodic table, also known as the periodic table of the elements, arranges the chemical";
 	cout << "\n\telements into rows and columns. It is an organizing icon of chemistry and is widely used in";
 	cout << "\n\tphysics and other sciences. It s a depiction of the periodic law, which says that when the";
 	cout << "\n\telements are arranged in order of their atomic numbers an approximate recurrence of their";

@@ -17,6 +17,24 @@
 
 #include "input.h"
 
+//colors from https://stackoverflow.com/questions/4842424/list-of-ansi-color-escape-sequences
+//colors are used as cout << COLOR << "this will be colored" << RESET;
+//or as cout<<COLOR+"this will be colored";
+//to stop seeing the output use reset
+//to see a more developed example see the output for the table
+#define RESET string("\033[39m\033[49m")
+#define YELLOW string("\033[33m")
+#define CYAN string("\033[36m")
+#define RED string("\x1B[31m")
+#define PURPLE string("\x1B[35m")
+#define GRAY string("\x1B[90m")
+#define BLUE string("\033[96m")
+#define DARK_BLUE string("\033[34m")
+#define GREEN string("\033[32m")
+#define LIGHT_RED string("\x1B[91m")
+#define LIGHT_YELLOW string("\033[93m")
+#define LIGHT_GRAY string("\033[37m")
+
 struct ChemistryElement
 {
 	int atomicNumber = 0;

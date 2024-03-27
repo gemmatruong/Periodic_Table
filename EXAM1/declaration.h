@@ -57,8 +57,10 @@ void input(ChemistryElement* periodicTable, int size);
 char menuOption();
 
 //binary file functions
-void allElementsDisplay(ifstream&);
 void BinaryMenu();
+void allElementsDisplay(ifstream&);
+void searchAndUpdateElement(fstream&);
+int updateSubmenu();	// This function used to display a Edit Element sub-menu.
 
 //vector array
 void vectorMenu();

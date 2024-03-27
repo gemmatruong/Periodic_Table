@@ -22,16 +22,17 @@
 //or as cout<<COLOR+"this will be colored";
 //to stop seeing the output use reset
 //to see a more developed example see the output for the table
+
 #define RESET string("\033[39m\033[49m")
 #define YELLOW string("\033[33m")
 #define CYAN string("\033[36m")
-#define RED string("\x1B[31m")
-#define PURPLE string("\x1B[35m")
-#define GRAY string("\x1B[90m")
+#define RED string("\033[31m")
+#define PURPLE string("\033[35m")
+#define GRAY string("\033[90m")
 #define BLUE string("\033[96m")
 #define DARK_BLUE string("\033[34m")
 #define GREEN string("\033[32m")
-#define LIGHT_RED string("\x1B[91m")
+#define LIGHT_RED string("\033[91m")
 #define LIGHT_YELLOW string("\033[93m")
 #define LIGHT_GRAY string("\033[37m")
 
@@ -61,6 +62,14 @@ void BinaryMenu();
 
 //vector array
 void vectorMenu();
+//reads a binary file and stores the data in a vector of pointers
+void readAndStore(vector<ChemistryElement*>& table);
+//displays all the data from the vector
+void display(vector<ChemistryElement*>& table);
+//gets the pointer to an element in the vector
+ChemistryElement* getElement(vector<ChemistryElement*>& table);
+//creates a string object containning the data from str in uppercase letters
+string copyToUpper(char* str);
 
 //dinamic array
 void dinamicArrayMenu();

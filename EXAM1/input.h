@@ -87,3 +87,6 @@ vector<string> inputFileString(string fileName);
 vector<string> inputFileString(string fileName, int rowLimit);
 
 vector<char> inputFileChar(string fileName);
+
+//check for the existance of a file and return the name of these
+string checkFileName();

@@ -59,7 +59,7 @@ string inputString(string prompt, bool spaces)
 {
 	string input = "";
 
-	cout << "\n\t\t" + prompt;
+	cout << "\n\t" + prompt;
 	if (spaces)
 		getline(cin, input);
 	else
@@ -523,4 +523,36 @@ vector<char> inputFileChar(string fileName)
 	file.close();
 
 	return fileCopy;
+}
+
+//check for the existance of a file and return the name of these
+string checkFileName()
+{
+	string fileName;
+	fstream file;
+	do {
+		fileName = inputString("\n\tEnter the binary chemistry data file (ex: UNSORTED.DAT): ", false);
+		file.open(fileName, ios::in);
+		if (file.fail())
+		{
+			if (inputChar("\n\tFILE DOES NOT EXIST: do you want to create one with this name?(Y/N) ", 'Y', 'N') == 'Y')
+			{
+				file.close();
+				file.open(fileName, ios::out);
+				file.close();
+				return fileName;
+			}
+			else {
+				file.close();
+				continue;
+			}
+		}
+		else
+		{
+			cout << "\n\tFile succefully read";
+			file.close();
+			return fileName;
+		}
+	} while (true);
+	return fileName;
 }

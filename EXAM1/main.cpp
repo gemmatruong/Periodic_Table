@@ -96,16 +96,16 @@ char menuOption()
 
 void output(ChemistryElement* periodicTable, int size) {
 	for (int i = 0; i < size; i++) {
-		cout << "\n\tAtomic Number		:" << periodicTable[i].atomicNumber;
-		cout << "\n\tAtomic mass		:" << periodicTable[i].atomicMass;
-		cout << "\n\tSymbol             :" << periodicTable[i].symbol;
-		cout << "\n\tName               :" << periodicTable[i].name;
-		cout << "\n\tStandar state		:" << periodicTable[i].standardState;
-		cout << "\n\tGroup block		:" << periodicTable[i].chemicalGroupBlock;
-		cout << "\n\tMelting point		:" << periodicTable[i].meltingPoint;
-		cout << "\n\tBoiling Point		:" << periodicTable[i].boilingPoint;
-		cout << "\n\tYear discovered	:" << periodicTable[i].yearDiscovered;
-		cout << "\n\tDiscorvers			:" << periodicTable[i].Discoverers;
+		cout << "\n\tAtomic Number		:" << periodicTable[i]->atomicNumber;
+		cout << "\n\tAtomic mass		:" << periodicTable[i]->atomicMass;
+		cout << "\n\tSymbol             :" << periodicTable[i]->symbol;
+		cout << "\n\tName               :" << periodicTable[i]->name;
+		cout << "\n\tStandar state		:" << periodicTable[i]->standardState;
+		cout << "\n\tGroup block		:" << periodicTable[i]->chemicalGroupBlock;
+		cout << "\n\tMelting point		:" << periodicTable[i]->meltingPoint;
+		cout << "\n\tBoiling Point		:" << periodicTable[i]->boilingPoint;
+		cout << "\n\tYear discovered	:" << periodicTable[i]->yearDiscovered;
+		cout << "\n\tDiscorvers			:" << periodicTable[i]->Discoverers;
 		cout << '\n';
 	}
 	return;

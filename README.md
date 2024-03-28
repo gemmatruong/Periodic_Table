@@ -23,7 +23,7 @@ The menu loops and allows the user to enter(select) one of the option: A, B, C o
 ** Option ‘X’ – terminates the program.
 
 
-** Option ‘A’ – displays the following sub-menu:
+## Option ‘A’ – displays the following sub-menu:
 
 - Option 1:
     - Prompts and validates the user for a binary data file. I have posted UNSORTED.DAT
@@ -43,7 +43,7 @@ Allow the user to commit (option 0) or NOT commit (option -1) the updates.
 - Option 0 – returns to the main menu
 
 
-** Option ‘B’ – displays the following sub-menu:
+## Option ‘B’ – displays the following sub-menu:
 
 - Option 1:
     - Prompts and validates the user for a binary data file. Use the same UNSORTED.DAT that
@@ -69,7 +69,7 @@ Allow the user to commit (option 0) or NOT commit (option -1) the updates.
     - returns to the main menu.
 
 
-** Option ‘C’ – displays the following sub-menu:
+## Option ‘C’ – displays the following sub-menu:
 
 - Option 1:
     - Prompts and validates the user for a binary data file. Use the same UNSORTED.DAT that

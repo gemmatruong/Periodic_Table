@@ -1,3 +1,4 @@
+
 # EXAM1
 CMPR121 Exam1 – Comprehensive Chapter 10, 9, 8, 7, 6, 5, 4, 3, 2, and 1
 
@@ -18,15 +19,15 @@ order:
 Write menu-driven application that utilizes the structures of 118 elements and manages the Chemistry
 Period Table.
 
-![alte](https://imgur.com/tlah9Aw)
+![alte](https://i.imgur.com/tlah9Aw.png)
 
 The menu loops and allows the user to enter(select) one of the option: A, B, C or X (case is NOT sensitive).
 
-** Option ‘X’ – terminates the program.
+ **Option ‘X’ – terminates the program.**
 
 
 ## Option ‘A’ – displays the following sub-menu:
-
+![alt text](https://i.imgur.com/bGXimrN.png)
 - Option 1:
     - Prompts and validates the user for a binary data file. I have posted UNSORTED.DAT
        and/or SORTED.DAT on the exam’s assignment page on Canvas for you to download and
@@ -38,6 +39,7 @@ The menu loops and allows the user to enter(select) one of the option: A, B, C o
     - Prompts and validates the element’s **Symbol** exists in the binary data file.
     - If found, displays an Edit Element sub-menu with the found element to allow user to
        update new input attributes directly to/from the binary data file:
+       ![alt text](https://i.imgur.com/HGszB9m.png)
 
 ```
 Allow the user to commit (option 0) or NOT commit (option -1) the updates.
@@ -46,7 +48,7 @@ Allow the user to commit (option 0) or NOT commit (option -1) the updates.
 
 
 ## Option ‘B’ – displays the following sub-menu:
-
+![alt text](https://i.imgur.com/8y9qPrK.png)
 - Option 1:
     - Prompts and validates the user for a binary data file. Use the same UNSORTED.DAT that
        you have downloaded and copied to your VS Project.
@@ -72,7 +74,7 @@ Allow the user to commit (option 0) or NOT commit (option -1) the updates.
 
 
 ## Option ‘C’ – displays the following sub-menu:
-
+![alt text](https://i.imgur.com/tiDMkbK.png)
 - Option 1:
     - Prompts and validates the user for a binary data file. Use the same UNSORTED.DAT that
        you have downloaded and copied to your VS Project.

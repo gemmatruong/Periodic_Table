@@ -61,6 +61,7 @@ void BinaryMenu();
 void allElementsDisplay(ifstream&);
 void searchAndUpdateElement(fstream&);
 int updateSubmenu();	// This function used to display a Edit Element sub-menu.
+bool strCompare(const char*, string);
 
 //vector array
 void vectorMenu();

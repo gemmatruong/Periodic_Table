@@ -18,6 +18,8 @@ order:
 Write menu-driven application that utilizes the structures of 118 elements and manages the Chemistry
 Period Table.
 
+![alte](https://imgur.com/tlah9Aw)
+
 The menu loops and allows the user to enter(select) one of the option: A, B, C or X (case is NOT sensitive).
 
 ** Option ‘X’ – terminates the program.

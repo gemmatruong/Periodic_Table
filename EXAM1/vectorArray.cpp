@@ -4,6 +4,8 @@
 
 void vectorMenu() 
 {
+	vector<ChemistryElement*> Table;
+	ChemistryElement* temp = nullptr;
 	do
 	{
 		cls();
@@ -32,12 +34,24 @@ void vectorMenu()
 		{
 		case 0: return;
 		case 1://read and store
+			readAndStore(Table);
 			break;
 		case 2://Display
+			display(Table);
 			break;
 		case 3://Search and Update 
+			temp = getElement(Table);
+			if (temp == nullptr)
+			{
+				cout << "\n\tElement not valid, try again: ";
+			}
+			else {
+				output(temp, 1);
+			}
+			temp = nullptr;
 			break;
 		case 4://write into the binary file 
+
 			break;
 		default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
 		}
@@ -45,4 +59,69 @@ void vectorMenu()
 		system("pause");
 	} while (true);
 	return;
+}
+
+string copyToUpper(char* str) {
+	string cpy = "";
+	int i = 0;
+	while (*str) {
+		cpy += char(toupper(*str));
+		str++; 
+	}
+	return cpy;
+}
+
+void readAndStore(vector<ChemistryElement*>& table)
+{
+	string fileName;
+	fileName = checkFileName();
+
+	fstream file;
+	file.open(fileName, ios::in | ios::binary);
+
+	if (file.fail())
+	{
+		cout << "\n\t";
+		return;
+	}
+
+	while (file)
+	{
+		ChemistryElement* temp = new ChemistryElement; 
+		file.read(reinterpret_cast<char*> (temp), sizeof(ChemistryElement));
+		table.push_back(temp);
+		//delete temp;
+	}
+
+	return;
+}
+
+void display(vector<ChemistryElement*>& table)
+{
+	int i = 0;
+	for (auto& element : table) 
+	{
+		output(element, i++);
+	}
+	return;
+}
+
+ChemistryElement* getElement(vector<ChemistryElement*>& table)
+{
+	ChemistryElement* element = nullptr;
+
+	string name = inputString("Enter an Element name to search and update: ", false);
+	transform(name.begin(), name.end(), name.begin(), ::toupper);
+
+	for (auto el : table)
+	{
+		//explanation: create a coppy of the string in caps, and compare with the name to search
+		int cmp =strcmp(copyToUpper(el->name).c_str(), name.c_str());
+		if (cmp == 0)
+		{
+			return el;
+		}
+	}
+	//its a linear search because the array is small, binary search is not nesesary
+	return element;
 }

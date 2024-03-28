@@ -2,10 +2,7 @@
 #include"declaration.h"
 #include <fstream>
 
-void allElementsDisplay(ifstream&);
-void searchAndUpdateElement(fstream&);
-int updateSubmenu();
-bool strCompare(const char*, string);
+
 
 void BinaryMenu() 
 {
@@ -101,28 +98,14 @@ void searchAndUpdateElement(fstream& file)
 
 	cout << fixed;
 
+	int i = 0;
 	while (file.read(reinterpret_cast<char*> (&element), sizeof(element)))
 	{
 		if (strCompare(element.symbol, searchSymbol))
 		{
 			found = true;
 
-			cout << "\n\n\t" << string(50, char(196));
-			cout << setw(30) << left << "\n\tAtomic Number" << ": " << element.atomicNumber;
-
-			cout << fixed << showpoint << setprecision(4);
-			cout << setw(30) << left << "\n\tAtomic mass" << ": " << element.atomicMass << " u";
-			cout << setw(30) << left << "\n\tSymbol" << ": " << element.symbol;
-			cout << setw(30) << left << "\n\tName" << ": " << element.name;
-			cout << setw(30) << left << "\n\tStandar state" << ": " << element.standardState;
-			cout << setw(30) << left << "\n\tGroup block" << ": " << element.chemicalGroupBlock;
-
-			cout << fixed << showpoint << setprecision(2);
-			cout << setw(30) << left << "\n\tMelting point" << ": " << (element.meltingPoint - 273.15) << " \370C (" << element.meltingPoint << " K)";
-			cout << setw(30) << left << "\n\tBoiling Point" << ": " << (element.boilingPoint - 273.15) << " \370C (" << element.boilingPoint << " K)";
-			cout << setw(30) << left << "\n\tYear discovered" << ": " << element.yearDiscovered;
-			cout << setw(30) << left << "\n\tDiscorvers" << ": " << element.Discoverers;
-			cout << "\n";
+			output(&element, i);
 
 			switch (updateSubmenu())
 			{
@@ -144,6 +127,8 @@ void searchAndUpdateElement(fstream& file)
 
 			break;	// Stop searching after finding the first match.
 		}
+
+		i++;
 	}
 
 	if (!found)

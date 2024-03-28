@@ -94,20 +94,25 @@ char menuOption()
 }
 
 
-void output(ChemistryElement* periodicTable, int size) {
-	for (int i = 0; i < size; i++) {
-		cout << "\n\tAtomic Number		:" << periodicTable[i]->atomicNumber;
-		cout << "\n\tAtomic mass		:" << periodicTable[i]->atomicMass;
-		cout << "\n\tSymbol             :" << periodicTable[i]->symbol;
-		cout << "\n\tName               :" << periodicTable[i]->name;
-		cout << "\n\tStandar state		:" << periodicTable[i]->standardState;
-		cout << "\n\tGroup block		:" << periodicTable[i]->chemicalGroupBlock;
-		cout << "\n\tMelting point		:" << periodicTable[i]->meltingPoint;
-		cout << "\n\tBoiling Point		:" << periodicTable[i]->boilingPoint;
-		cout << "\n\tYear discovered	:" << periodicTable[i]->yearDiscovered;
-		cout << "\n\tDiscorvers			:" << periodicTable[i]->Discoverers;
-		cout << '\n';
-	}
+void output(ChemistryElement* element, int i) {
+	cout << "\n\tELEMENT #" << i;
+	cout << "\n\t" << string(50, char(196));
+	cout << setw(30) << left << "\n\tAtomic Number" << ": " << element->atomicNumber;
+
+	cout << fixed << showpoint << setprecision(4);
+	cout << setw(30) << left << "\n\tAtomic mass" << ": " << element->atomicMass << " u";
+	cout << setw(30) << left << "\n\tSymbol" << ": " << element->symbol;
+	cout << setw(30) << left << "\n\tName" << ": " << element->name;
+	cout << setw(30) << left << "\n\tStandar state" << ": " << element->standardState;
+	cout << setw(30) << left << "\n\tGroup block" << ": " << element->chemicalGroupBlock;
+
+	cout << fixed << showpoint << setprecision(2);
+	cout << setw(30) << left << "\n\tMelting point" << ": " << (element->meltingPoint - 273.15) << " \370C (" << element->meltingPoint << " K)";
+	cout << setw(30) << left << "\n\tBoiling Point" << ": " << (element->boilingPoint - 273.15) << " \370C (" << element->boilingPoint << " K)";
+	cout << setw(30) << left << "\n\tYear discovered" << ": " << element->yearDiscovered;
+	cout << setw(30) << left << "\n\tDiscorvers" << ": " << element->Discoverers;
+	cout << '\n';
+
 	return;
 }
 

@@ -47,6 +47,8 @@ void vectorMenu()
 			}
 			else {
 				output(temp, 1);
+				cout << '\n';
+				updateSubmenu();
 			}
 			temp = nullptr;
 			break;

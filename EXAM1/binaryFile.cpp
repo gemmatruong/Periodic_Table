@@ -9,6 +9,7 @@ void BinaryMenu()
 	do
 	{
 		system("cls");
+		// Display the periodic table of elements by symbol.
 		cout << "\n\t\t       PERIODIC TABLE OF ELEMENTS BY SYMBOL";
 		cout << LIGHT_YELLOW + "\n\t[ H]                                                                " + LIGHT_RED + "[He]";
 		cout << BLUE + "\n\t[Li]" + RED + "[Be]                                        " + DARK_BLUE + "[ B]" + LIGHT_YELLOW + "[ C][ N][ O]" + LIGHT_GRAY + "[ F]" + LIGHT_RED + "[Ne]";
@@ -29,35 +30,44 @@ void BinaryMenu()
 		cout << "\n\t0. return to main menu";
 		cout << "\n\t" << string(72, char(205));
 
+		// Use switch statement to get option from user.
 		switch (inputInteger("\n\tOption: ", 0, 3))
 		{
 		case 0: return;
 		case 1:
 		{
+			// Get file name.
 			string filename = inputString("\n\tEnter the binary chemistry data file (ex: UNSORTED.DAT): ", false);
+			
+			// Define file stream object.
 			ifstream infile;
 			infile.open(filename, ios::binary);
 
+			// Check valid file.
 			if (!infile)
 			{
 				cout << "\n\tERROR: binary file, " << filename << ", cannot be found.\n\n";
 			}
 
+			// Call function to display all Elements.
 			allElementsDisplay(infile);
 
 		}
 		break;
 		case 2: 
 		{
+			// Declare the input file.
 			string filename = "UNSORTED.dat";
 			fstream file;
 			file.open(filename, ios::in | ios::out | ios::binary);
 
+			// Check valid file.
 			if (!file)
 			{
 				cout << "\n\tERROR: binary file, " << filename << ", cannot be found.\n\n";
 			}
 
+			// Call function to search by element symbol and update if needed.
 			searchAndUpdateElement(file);
 		}
 		break;
@@ -72,8 +82,6 @@ void BinaryMenu()
 void allElementsDisplay(ifstream& file)
 {
 	ChemistryElement element;
-
-	cout << fixed;
 
 	int i = 1;
 
@@ -181,7 +189,4 @@ int updateSubmenu()
 
 	return inputInteger("\n\n\tOption: ", -1, 11);
 }
-
-
-
 

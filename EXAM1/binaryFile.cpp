@@ -2,7 +2,6 @@
 #include"declaration.h"
 #include <fstream>;
  
-
 void BinaryMenu() 
 {
 	do

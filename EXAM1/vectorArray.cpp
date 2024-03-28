@@ -43,7 +43,7 @@ void vectorMenu()
 			temp = getElement(Table);
 			if (temp == nullptr)
 			{
-				cout << "\n\tElement not valid, try again: ";
+				cout << "\n\tElement not valid, try again: \n";
 			}
 			else {
 				output(temp, 1);
@@ -55,9 +55,10 @@ void vectorMenu()
 		case 4://write into the binary file 
 
 			break;
-		default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
+		default: cout << "\n\tERROR - Invalid option. Please re-enter.\n"; break;
 		}
 
+		cout << '\n';
 		system("pause");
 	} while (true);
 	return;

@@ -53,7 +53,7 @@ struct ChemistryElement
 
 enum ChemicalGroupBlock 
 {
-	UNKNOWN = 0,
+	UNKNOWN_GROUP = 0,
 	NONMETAL,
 	NOBEL_GAS,
 	TRANSITION_METAL,
@@ -64,6 +64,14 @@ enum ChemicalGroupBlock
 	HALOGEN,
 	LANTHANIDE,
 	ACTINIDE
+};
+
+enum StandardState
+{
+	UNKNOWN_STATE = 0,
+	GAS,
+	LIQUID,
+	SOLID
 };
 
 

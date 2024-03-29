@@ -93,6 +93,52 @@ char menuOption()
 	return toupper(inputChar("\n\tOption: ", "ABCR"));
 }
 
+void displayChemicalGroup(int number)
+{
+	string group;
+
+	switch (number) 
+	{
+	case UNKNOWN:
+		group = "Unknown";
+		break;
+	case NONMETAL:
+		group = "Nonmetal";
+		break;
+	case NOBEL_GAS:
+		group = "Noble Gas";
+		break;
+	case TRANSITION_METAL:
+		group = "Transition Metal";
+		break;
+	case ALKALI_METAL:
+		group = "Alkali Metal";
+		break;
+	case ALKALINE_EARTH_METAL:
+		group = "Alkaline Earth Metal";
+		break;
+	case POST_TRANSITION_METAL:
+		group = "Post-transition Metal";
+		break;
+	case METALLOID:
+		group = "Metalloid";
+		break;
+	case HALOGEN:
+		group = "Halogen";
+		break;
+	case LANTHANIDE:
+		group = "Lanthanide";
+		break;
+	case ACTINIDE:
+		group = "Actinide";
+		break;
+	default:
+		group = "Invalid";
+		break;
+	}
+	cout << setw(30) << left << "\n\tChemical Group Block:" << ": " << group;
+}
+
 
 void output(ChemistryElement* element, int i) {
 	cout << "\n\tELEMENT #" << i;
@@ -103,8 +149,8 @@ void output(ChemistryElement* element, int i) {
 	cout << setw(30) << left << "\n\tAtomic mass" << ": " << element->atomicMass << " u";
 	cout << setw(30) << left << "\n\tSymbol" << ": " << element->symbol;
 	cout << setw(30) << left << "\n\tName" << ": " << element->name;
-	cout << setw(30) << left << "\n\tStandar state" << ": " << element->standardState;
-	cout << setw(30) << left << "\n\tGroup block" << ": " << element->chemicalGroupBlock;
+	cout << setw(30) << left << "\n\tStandard state" << ": " << element->standardState;
+	displayChemicalGroup(element->chemicalGroupBlock);
 
 	cout << fixed << showpoint << setprecision(2);
 	cout << setw(30) << left << "\n\tMelting point" << ": " << (element->meltingPoint - 273.15) << " \370C (" << element->meltingPoint << " K)";
@@ -119,16 +165,18 @@ void output(ChemistryElement* element, int i) {
 void input(ChemistryElement* periodicTable, int size)
 {
 	for (int i = 0; i < size; i++) {
-		periodicTable[i].atomicNumber = inputInteger("\n\tAtomic Number:", true);
-		periodicTable[i].atomicMass = inputInteger("\n\tAtomic mass:", true);
-		strncpy_s(periodicTable[i].symbol, inputString("\n\tSymbol:", false).c_str(), 2);
-		strncpy_s(periodicTable[i].name, inputString("\n\tSymbol:", false).c_str(), 24);
-		periodicTable[i].standardState = inputInteger("\n\tStandar state:", true);
-		periodicTable[i].chemicalGroupBlock = inputInteger("\n\tGroup block:", true);
-		periodicTable[i].meltingPoint = inputDouble("\n\tMelting point:", true);
-		periodicTable[i].boilingPoint = inputDouble("\n\tBoiling Point:", true);
-		strncpy_s(periodicTable[i].Discoverers, inputString("\n\tDiscorvers:", false).c_str(), 24);
+		periodicTable[i].atomicNumber = inputInteger("\n\tAtomic Number: ", true);
+		periodicTable[i].atomicMass = inputDouble("\n\tAtomic mass: ", true);
+		strncpy_s(periodicTable[i].symbol, inputString("\n\tSymbol: ", false).c_str(), 2);
+		strncpy_s(periodicTable[i].name, inputString("\n\Name: ", false).c_str(), 24);
+		periodicTable[i].standardState = inputInteger("\n\tStandard state: ", true);
+		periodicTable[i].chemicalGroupBlock = inputInteger("\n\tEnter the Chemical Group Block (0 - unknown, 1 - Nonmetal, 2 - Nobel Gas, 3 - Transitional Metal, 4 - Alkali Metal, 5 - Alkaline Earth Metal, 6 - Post-transition Metal, 7 - Metalloid, 8 - Halogen, 9 - Lanthanide, or 10 - Actinide): ", 0, 10);
+		periodicTable[i].meltingPoint = inputDouble("\n\tMelting point: ", true);
+		periodicTable[i].boilingPoint = inputDouble("\n\tBoiling Point: ", true);
+		periodicTable[i].yearDiscovered = inputInteger("\n\tYear discovered: ", true);
+		strncpy_s(periodicTable[i].Discoverers, inputString("\n\tDiscorvers: ", false).c_str(), 24);
 		cout << '\n';
 
 	}
 }
+

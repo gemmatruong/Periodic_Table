@@ -51,16 +51,48 @@ struct ChemistryElement
 
 };
 
+enum ChemicalGroupBlock 
+{
+	UNKNOWN_GROUP = 0,
+	NONMETAL,
+	NOBEL_GAS,
+	TRANSITION_METAL,
+	ALKALI_METAL,
+	ALKALINE_EARTH_METAL,
+	POST_TRANSITION_METAL,
+	METALLOID,
+	HALOGEN,
+	LANTHANIDE,
+	ACTINIDE
+};
+
+enum StandardState
+{
+	UNKNOWN_STATE = 0,
+	GAS,
+	LIQUID,
+	SOLID
+};
+
+
 //menu
 void output(ChemistryElement* periodicTable, int size);
 void input(ChemistryElement* periodicTable, int size);
 char menuOption();
+// display the chemical group name instead of an integer.
+void displayChemicalGroup(int);
+// display the standard state name instead of an integer.
+void displayStandardState(int);
 
 //binary file functions
 void BinaryMenu();
+// read data from a file and display all the content.
 void allElementsDisplay(ifstream&);
+// get a string, search in the file, and allow to update data and write back to the file.
 void searchAndUpdateElement(fstream&);
-int updateSubmenu();	// This function used to display a Edit Element sub-menu.
+// This function used to display a Edit Element sub-menu.
+int updateSubmenu();
+// compare a c-string and a string object.
 bool strCompare(const char*, string);
 
 //vector array

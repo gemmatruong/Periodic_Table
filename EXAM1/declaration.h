@@ -81,6 +81,8 @@ void input(ChemistryElement* periodicTable, int size);
 char menuOption();
 // display the chemical group name instead of an integer.
 void displayChemicalGroup(int);
+// display the standard state name instead of an integer.
+void displayStandardState(int);
 
 //binary file functions
 void BinaryMenu();

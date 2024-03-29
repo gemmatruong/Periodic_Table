@@ -50,6 +50,7 @@ void BinaryMenu()
 			// Call function to display all Elements.
 			allElementsDisplay(infile);
 
+			infile.close();
 		}
 		break;
 		case 2: 
@@ -67,6 +68,7 @@ void BinaryMenu()
 
 			// Call function to search by element symbol and update if needed.
 			searchAndUpdateElement(file);
+			file.close();
 		}
 		break;
 		default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
@@ -109,27 +111,69 @@ void searchAndUpdateElement(fstream& file)
 	{
 		if (strCompare(element.symbol, searchSymbol))
 		{
-			found = true;
-
-			output(&element, i);
-
-			switch (updateSubmenu())
+			do
 			{
-			case -1: break;
-			case 0: break;
-			case 1: break;
-			case 2: break;
-			case 3: break;
-			case 4: break;
-			case 5: break;
-			case 6: break;
-			case 7: break;
-			case 8: break;
-			case 9: break;
-			case 10: break;
-			default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
-			}
+				found = true;
 
+				output(&element, i);
+
+				switch (updateSubmenu())
+				{
+				case -1:
+				{
+					cout << "\n\tElement has NOT been edited / updated!\n\n";
+					return;
+				}
+				case 0:
+				{
+					// Move the writing position back to the position when the found record starts,
+					// which means moving back sizeof(item) bytes from current position.
+					file.seekp(-static_cast<long>(sizeof(element)), ios::cur);
+
+					// Update the record to the file.
+					file.write(reinterpret_cast<char*>(&element), sizeof(element));
+
+					cout << "\n\tElement has been edited / updated!\n\n";
+					return;
+				}
+				break;
+				case 1:
+				{
+					element.atomicNumber = inputInteger("\n\tEnter a new atomic Number: ", true);
+				}
+				break;
+				case 2:
+				{
+					element.atomicMass = inputDouble("\n\tEnter a new atomic mass: ", true);
+				}
+				break;
+				case 3:
+				{
+					strncpy_s(element.symbol, inputString("\n\tEnter a new symbol: ", false).c_str(), 2);
+				}
+				break;
+				case 4:
+				{
+					strncpy_s(element.name, inputString("\n\tEnter a new name: ", false).c_str(), 24);
+				}
+				break;
+				case 5:
+				{
+					element.standardState = inputInteger("\n\tEnter a new standard state: ", true);
+				}
+				break;
+				case 6:
+				{
+					element.chemicalGroupBlock = inputInteger("\n\tEnter the Chemical Group Block (0 - unknown, 1 - Nonmetal, 2 - Nobel Gas, 3 - Transitional Metal, 4 - Alkali Metal, 5 - Alkaline Earth Metal, 6 - Post-transition Metal, 7 - Metalloid, 8 - Halogen, 9 - Lanthanide, or 10 - Actinide): ", 0, 10);
+				}
+				break;
+				case 7: break;
+				case 8: break;
+				case 9: break;
+				case 10: break;
+				default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
+				}
+			} while (true);
 
 			break;	// Stop searching after finding the first match.
 		}
@@ -171,11 +215,11 @@ int updateSubmenu()
 	cout << "\n\tEdit Element Properties Menu";
 	cout << "\n\t" << string(50, char(205));
 	cout << "\n\t 1. Atomic Number";
-	cout << "\n\t 2. Symbol";
-	cout << "\n\t 3. Name";
-	cout << "\n\t 4. Atomic Mass";
-	cout << "\n\t 5. Chemical Group Block";
-	cout << "\n\t 6. Standard State";
+	cout << "\n\t 2. Atomic Mass";
+	cout << "\n\t 3. Symbol";
+	cout << "\n\t 4. Name";
+	cout << "\n\t 5. Standard State";
+	cout << "\n\t 6. Chemical Group Block";
 	cout << "\n\t 7. Melting Point";
 	cout << "\n\t 8. Boiling Point";
 	cout << "\n\t 9. Discovered Year";
@@ -187,4 +231,6 @@ int updateSubmenu()
 
 	return inputInteger("\n\n\tOption: ", -1, 11);
 }
+
+
 

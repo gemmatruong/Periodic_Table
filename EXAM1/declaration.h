@@ -53,7 +53,7 @@ struct ChemistryElement
 
 enum ChemicalGroupBlock 
 {
-	UNKNOWN = 0,
+	UNKNOWN_GROUP = 0,
 	NONMETAL,
 	NOBEL_GAS,
 	TRANSITION_METAL,
@@ -66,6 +66,14 @@ enum ChemicalGroupBlock
 	ACTINIDE
 };
 
+enum StandardState
+{
+	UNKNOWN_STATE = 0,
+	GAS,
+	LIQUID,
+	SOLID
+};
+
 
 //menu
 void output(ChemistryElement* periodicTable, int size);
@@ -73,6 +81,8 @@ void input(ChemistryElement* periodicTable, int size);
 char menuOption();
 // display the chemical group name instead of an integer.
 void displayChemicalGroup(int);
+// display the standard state name instead of an integer.
+void displayStandardState(int);
 
 //binary file functions
 void BinaryMenu();

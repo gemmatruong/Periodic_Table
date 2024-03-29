@@ -549,7 +549,6 @@ string checkFileName()
 		}
 		else
 		{
-			cout << "\n\tFile succefully read";
 			file.close();
 			return fileName;
 		}

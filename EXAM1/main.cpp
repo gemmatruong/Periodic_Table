@@ -100,17 +100,17 @@ void output(ChemistryElement* element, int i) {
 	cout << setw(30) << left << "\n\tAtomic Number" << ": " << element->atomicNumber;
 
 	cout << fixed << showpoint << setprecision(4);
-	cout << setw(30) << left << "\n\tAtomic mass" << ": " << element->atomicMass << " u";
 	cout << setw(30) << left << "\n\tSymbol" << ": " << element->symbol;
 	cout << setw(30) << left << "\n\tName" << ": " << element->name;
+	cout << setw(30) << left << "\n\tAtomic mass" << ": " << element->atomicMass << " u";
+	cout << setw(30) << left << "\n\tChemical Group block" << ": " << element->chemicalGroupBlock;
 	cout << setw(30) << left << "\n\tStandar state" << ": " << element->standardState;
-	cout << setw(30) << left << "\n\tGroup block" << ": " << element->chemicalGroupBlock;
 
 	cout << fixed << showpoint << setprecision(2);
 	cout << setw(30) << left << "\n\tMelting point" << ": " << (element->meltingPoint - 273.15) << " \370C (" << element->meltingPoint << " K)";
 	cout << setw(30) << left << "\n\tBoiling Point" << ": " << (element->boilingPoint - 273.15) << " \370C (" << element->boilingPoint << " K)";
 	cout << setw(30) << left << "\n\tYear discovered" << ": " << element->yearDiscovered;
-	cout << setw(30) << left << "\n\tDiscorvers" << ": " << element->Discoverers;
+	cout << setw(30) << left << "\n\tDiscorver by" << ": " << element->Discoverers;
 	cout << '\n';
 
 	return;

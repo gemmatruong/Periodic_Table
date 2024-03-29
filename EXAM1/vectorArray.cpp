@@ -2,7 +2,9 @@
 //here goes the code for the vector part
 #include "declaration.h"
 
-void vectorMenu() 
+ChemistryElement* editElement(ChemistryElement* el);
+
+void vectorMenu()
 {
 	vector<ChemistryElement*> Table;
 	ChemistryElement* temp = nullptr;
@@ -10,6 +12,7 @@ void vectorMenu()
 	{
 		cls();
 		cout << "\n\t\t\tPERIODIC TABLE OF ELEMENTS BY ATOMIC NUMBER";
+
 		cout << LIGHT_YELLOW + "\n\t[  1]                                                                                " + LIGHT_RED + "[  2]";
 		cout << BLUE + "\n\t[  3]" + RED + "[  4]                                                  " + DARK_BLUE + "[  5]" + LIGHT_YELLOW + "[  6][  7][  8]" + LIGHT_GRAY + "[  9]" + LIGHT_RED + "[ 10]";
 		cout << BLUE + "\n\t[ 11]" + RED + "[ 12]                                                  " + GREEN + "[ 13]" + DARK_BLUE + "[ 14][ 15]" + LIGHT_YELLOW + "[ 16]" + LIGHT_GRAY + "[ 17]" + LIGHT_RED + "[ 18]";
@@ -48,7 +51,7 @@ void vectorMenu()
 			else {
 				output(temp, 1);
 				cout << '\n';
-				updateSubmenu();
+				temp = editElement(temp);
 			}
 			temp = nullptr;
 			break;
@@ -69,7 +72,7 @@ string copyToUpper(char* str) {
 	int i = 0;
 	while (*str) {
 		cpy += char(toupper(*str));
-		str++; 
+		str++;
 	}
 	return cpy;
 }
@@ -90,19 +93,19 @@ void readAndStore(vector<ChemistryElement*>& table)
 
 	while (file)
 	{
-		ChemistryElement* temp = new ChemistryElement; 
+		ChemistryElement* temp = new ChemistryElement;
 		file.read(reinterpret_cast<char*> (temp), sizeof(ChemistryElement));
 		table.push_back(temp);
 		//delete temp;
 	}
-
+	cout << "\n\tCompleted read binary data from the file, unsorted.dat, and stored into the unsorted vector array";
 	return;
 }
 
 void display(vector<ChemistryElement*>& table)
 {
 	int i = 0;
-	for (auto& element : table) 
+	for (auto& element : table)
 	{
 		output(element, i++);
 	}
@@ -119,7 +122,7 @@ ChemistryElement* getElement(vector<ChemistryElement*>& table)
 	for (auto el : table)
 	{
 		//explanation: create a coppy of the string in caps, and compare with the name to search
-		int cmp =strcmp(copyToUpper(el->name).c_str(), name.c_str());
+		int cmp = strcmp(copyToUpper(el->name).c_str(), name.c_str());
 		if (cmp == 0)
 		{
 			return el;
@@ -128,3 +131,51 @@ ChemistryElement* getElement(vector<ChemistryElement*>& table)
 	//its a linear search because the array is small, binary search is not nesesary
 	return element;
 }
+
+ChemistryElement* editElement(ChemistryElement* el)
+{
+	ChemistryElement cpy = *el;
+
+	switch (updateSubmenu())
+	{
+	case -1:
+		cout << "\n\t Element has NOT been edited/updated from the vector array.\n";
+		return el;
+		break;
+	case 0:
+		cout << "\n\tElement has been edited/updated from the vector array.";
+		break;
+	case 1://Atomic Number
+		cpy.atomicNumber = inputInteger("\n\tEnter the new Atomic Number",false);
+		break;
+	case 2://Symbol
+		
+		break;
+	case 3://Name
+		break;
+	case 4://Atomic Mass
+		cpy.atomicMass = inputDouble("\n\tEnter the new Atomic Mass", false);
+		break;
+	case 5://Chemical Group Block
+		cpy.atomicNumber = inputInteger("\n\tEnter the new Atomic Number", false);
+		break;
+	case 6://Standard State
+		break;
+	case 7://Melting Point
+		cpy.atomicNumber = inputInteger("\n\tEnter the new Atomic Number", false);
+		break;
+	case 8://Boiling Point
+		cpy.atomicNumber = inputInteger("\n\tEnter the new Atomic Number", false);
+		break;
+	case 9://Discovered Year
+		break;
+	case 10://Discovered By
+		break;
+	default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
+	}
+
+
+	return nullptr;
+}
+
+string inputSymbol();

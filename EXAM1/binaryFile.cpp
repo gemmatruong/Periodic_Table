@@ -159,18 +159,34 @@ void searchAndUpdateElement(fstream& file)
 				break;
 				case 5:
 				{
-					element.standardState = inputInteger("\n\tEnter a new standard state: ", true);
+					element.standardState = static_cast<StandardState>(inputInteger("\n\tEnter the Standard State (0 - unknown, 1 - Gas, 2 - Liquid, or 3 - Solid): ", 0, 3));
 				}
 				break;
 				case 6:
 				{
-					element.chemicalGroupBlock = inputInteger("\n\tEnter the Chemical Group Block (0 - unknown, 1 - Nonmetal, 2 - Nobel Gas, 3 - Transitional Metal, 4 - Alkali Metal, 5 - Alkaline Earth Metal, 6 - Post-transition Metal, 7 - Metalloid, 8 - Halogen, 9 - Lanthanide, or 10 - Actinide): ", 0, 10);
+					element.chemicalGroupBlock = static_cast<ChemicalGroupBlock>(inputInteger("\n\tEnter the Chemical Group Block (0 - unknown, 1 - Nonmetal, 2 - Nobel Gas, 3 - Transitional Metal, 4 - Alkali Metal, 5 - Alkaline Earth Metal, 6 - Post-transition Metal, 7 - Metalloid, 8 - Halogen, 9 - Lanthanide, or 10 - Actinide): ", 0, 10));
 				}
 				break;
-				case 7: break;
-				case 8: break;
-				case 9: break;
-				case 10: break;
+				case 7:
+				{
+					element.meltingPoint = inputDouble("\n\tEnter a new Melting Point (K): ", true);
+				}
+				break;
+				case 8: 
+				{
+					element.boilingPoint = inputDouble("\n\tEnter a new Boiling Point (K): ", true);
+				}
+				break;
+				case 9: 
+				{
+					element.yearDiscovered = inputInteger("\n\tEnter a new Discovered Year: ", true);
+				}
+				break;
+				case 10:
+				{
+					strncpy_s(element.Discoverers, inputString("\n\tEnter a new Discover(s): ", false).c_str(), 24);
+				}
+				break;
 				default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
 				}
 			} while (true);

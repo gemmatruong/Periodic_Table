@@ -81,7 +81,7 @@ void input(ChemistryElement* periodicTable, int i);
 string inputName(char* currentName);
 string inputSymbol(char* currentSymbol);
 string inputDiscoverers(char* currentName);
-void writeIntoFile(vector<ChemistryElement*>& table);
+void writeIntoFile(vector<ChemistryElement*>& table, string currentFile);
 char menuOption();
 
 //this should just return a string to make the output function still functional

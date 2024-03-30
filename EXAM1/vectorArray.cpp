@@ -1,6 +1,7 @@
 //made by: Armando Orozco
 //here goes the code for the vector part
 #include "declaration.h"
+void clean(vector<ChemistryElement*>& Table);
 
 void vectorMenu()
 {
@@ -24,7 +25,7 @@ void vectorMenu()
 		cout << "\n\t            " + RESET + "** " + YELLOW + "[ 89][ 90][ 91][ 92][ 93][ 94][ 95][ 96][ 97][ 98][ 99][100][101][102][103]";
 		cout << RESET + "\n\tVector (array) Menu";
 		cout << "\n\t" << string(75, char(205));
-		cout << "\n\t1. Read and store ALL elements from binary file inot the unsorted vector (array)";
+		cout << "\n\t1. Read and store ALL elements from binary file into the unsorted vector (array)";
 		cout << "\n\t2. Display ALL elements from the vector";
 		cout << "\n\t3. Search and update an element by Name from the vector";
 		cout << "\n\t4. Write ALL elemenmts from the vector into the binary file";
@@ -32,9 +33,10 @@ void vectorMenu()
 		cout << "\n\t0. return to main menu";
 		cout << "\n\t" << string(75, char(205));
 
-		switch (inputInteger("\n\tOption: ", 0, 3))
+		switch (inputInteger("\n\tOption: ", 0, 4))
 		{
-		case 0: return;
+		case 0: 
+			return;
 		case 1://read and store
 			readAndStore(Table); 
 			if(!Table.empty())Table.pop_back();
@@ -69,24 +71,38 @@ void vectorMenu()
 
 void writeIntoFile(vector<ChemistryElement*>& table, string currentFile)
 {
+	fstream file;
+	string newFile;
 	do
 	{
+		cls();
 		cout << "\n\tWrite into a file";
 		cout << "\n\t" << string(75, char(205));
 		cout << "\n\tA. Write elements in the current file? ("<<currentFile+") ";
 		cout << "\n\tB. Write elements in a new file";
 		cout << "\n\t" << string(75, char(196));
-		cout << "\n\tX. return to main menu";
+		cout << "\n\tX. return to vector menu";
 		cout << "\n\t" << string(75, char(205));
 		
 		switch (inputChar("\n\toption: "))
 		{
 		case 'X': return;
 		case 'A'://store in current file
-
+			file.open(currentFile, ios::out | ios::binary);
+			for (ChemistryElement* el : table)
+			{
+				file.write(reinterpret_cast<char*>(el), sizeof(ChemistryElement));
+			}
+			cout << "\n\tFile " << currentFile << " was updated";
 			break;
 		case 'B'://new file
-
+			newFile = inputString("\n\tEnter the name of the new file: ", false);
+			file.open(newFile, ios::out | ios::binary);
+			for (ChemistryElement* el : table)
+			{
+				file.write(reinterpret_cast<char*>(el), sizeof(ChemistryElement));
+			}
+			cout << "\n\tFile " << newFile << " was created";
 			break;
 		default: cout << "\n\tERROR - Invalid option. Please re-enter.\n"; break;
 		}
@@ -264,3 +280,4 @@ string inputSymbol(char* currentSymbol)
 	
 	return symbol;
 }
+

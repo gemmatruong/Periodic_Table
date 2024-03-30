@@ -535,21 +535,18 @@ string checkFileName()
 		file.open(fileName, ios::in);
 		if (file.fail())
 		{
-			if (inputChar("\n\tFILE DOES NOT EXIST: do you want to create one with this name?(Y/N) ", 'Y', 'N') == 'Y')
+			if (inputChar("\n\tFILE DOES NOT EXIST: try again?(Y/N) ", 'Y', 'N') == 'Y')
 			{
 				file.close();
-				file.open(fileName, ios::out);
-				file.close();
-				return fileName;
+				continue;
 			}
 			else {
 				file.close();
-				continue;
+				return "-1";
 			}
 		}
 		else
 		{
-			cout << "\n\tFile succefully read";
 			file.close();
 			return fileName;
 		}

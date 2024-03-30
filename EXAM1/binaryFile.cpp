@@ -231,11 +231,11 @@ int updateSubmenu()
 	cout << "\n\tEdit Element Properties Menu";
 	cout << "\n\t" << string(50, char(205));
 	cout << "\n\t 1. Atomic Number";
-	cout << "\n\t 2. Atomic Mass";
-	cout << "\n\t 3. Symbol";
+	cout << "\n\t 2. Symbol";
+	cout << "\n\t 3. Atomic Mass";
 	cout << "\n\t 4. Name";
-	cout << "\n\t 5. Standard State";
-	cout << "\n\t 6. Chemical Group Block";
+	cout << "\n\t 5. Chemical Group Block";
+	cout << "\n\t 6. Standard State";
 	cout << "\n\t 7. Melting Point";
 	cout << "\n\t 8. Boiling Point";
 	cout << "\n\t 9. Discovered Year";

@@ -9,6 +9,7 @@ void BinaryMenu()
 		system("cls");
 		// Display the periodic table of elements by symbol.
 		cout << "\n\t\t       PERIODIC TABLE OF ELEMENTS BY SYMBOL";
+
 		cout << LIGHT_YELLOW + "\n\t[ H]                                                                " + LIGHT_RED + "[He]";
 		cout << BLUE + "\n\t[Li]" + RED + "[Be]                                        " + DARK_BLUE + "[ B]" + LIGHT_YELLOW + "[ C][ N][ O]" + LIGHT_GRAY + "[ F]" + LIGHT_RED + "[Ne]";
 		cout << BLUE + "\n\t[Na]" + RED + "[Mg]                                        " + GREEN + "[Al]" + DARK_BLUE + "[Si]" + LIGHT_YELLOW + "[ P][ S]" + LIGHT_GRAY + "[Cl]" + LIGHT_RED + "[Ar]";
@@ -49,7 +50,8 @@ void BinaryMenu()
 
 			// Call function to display all Elements.
 			allElementsDisplay(infile);
-
+			
+			// Close the file
 			infile.close();
 		}
 		break;
@@ -68,6 +70,8 @@ void BinaryMenu()
 
 			// Call function to search by element symbol and update if needed.
 			searchAndUpdateElement(file);
+
+			// Close the file
 			file.close();
 		}
 		break;
@@ -78,37 +82,51 @@ void BinaryMenu()
 	} while (true);
 }
 
-
+// Precondition: a valid file streaming object
+// Postcondition: display all the content of the file.
 void allElementsDisplay(ifstream& file)
 {
+	// Define a structured variable.
 	ChemistryElement element;
 
+	// Initialize the index i.
 	int i = 1;
 
+	// Use while loop to go through all the elements information stored in the file
 	while (file.read(reinterpret_cast<char*> (&element), sizeof(element)))
 	{
+		// Display element on console screen.
 		output(&element, i);
 		cout << '\n';
 
+		// Index increment
 		i++;
 	}
 }
 
+// Precondition: a valid file streaming object
+// Postcondition: Search and update the record of elements.
 void searchAndUpdateElement(fstream& file)
 {
+	// Define a structured variable
 	ChemistryElement element;
 
+	// Get the symbol to search.
 	string searchSymbol = inputString("\n\tEnter an Element Symbol to be searched and updated: ", false);
 
+	// Initialize a bool variable to flag when symbol is found.
 	bool found = false;
 
+	// Set the reading position at the beginning of the file.
 	file.seekg(0, ios::beg);
 
-	cout << fixed;
-
+	// Initialize the index.
 	int i = 0;
+
+	// Use while loop to read until the end of the file
 	while (file.read(reinterpret_cast<char*> (&element), sizeof(element)))
 	{
+		// If the searched symbol is found, display its info.
 		if (strCompare(element.symbol, searchSymbol))
 		{
 			do
@@ -117,14 +135,15 @@ void searchAndUpdateElement(fstream& file)
 
 				output(&element, i);
 
+				// Display a submenu allowing to choose what kind of information needs updating.
 				switch (updateSubmenu())
 				{
-				case -1:
+				case -1:	// Discharge changes
 				{
 					cout << "\n\tElement has NOT been edited / updated!\n\n";
 					return;
 				}
-				case 0:
+				case 0:	// Submit changes
 				{
 					// Move the writing position back to the position when the found record starts,
 					// which means moving back sizeof(item) bytes from current position.
@@ -137,55 +156,35 @@ void searchAndUpdateElement(fstream& file)
 					return;
 				}
 				break;
-				case 1:
-				{
+				case 1:	// Atomic Number
 					element.atomicNumber = inputInteger("\n\tEnter a new atomic Number: ", true);
-				}
 				break;
-				case 2:
-				{
-					element.atomicMass = inputDouble("\n\tEnter a new atomic mass: ", true);
-				}
-				break;
-				case 3:
-				{
+				case 2:	// Symbol
 					strncpy_s(element.symbol, inputString("\n\tEnter a new symbol: ", false).c_str(), 2);
-				}
 				break;
-				case 4:
-				{
+				case 3:	// Name
 					strncpy_s(element.name, inputString("\n\tEnter a new name: ", false).c_str(), 24);
-				}
 				break;
-				case 5:
-				{
-					element.standardState = static_cast<StandardState>(inputInteger("\n\tEnter the Standard State (0 - unknown, 1 - Gas, 2 - Liquid, or 3 - Solid): ", 0, 3));
-				}
+				case 4:	// Mass
+					element.atomicMass = inputDouble("\n\tEnter a new atomic mass: ", true);
 				break;
-				case 6:
-				{
+				case 5:	// Chemical Group Block
 					element.chemicalGroupBlock = static_cast<ChemicalGroupBlock>(inputInteger("\n\tEnter the Chemical Group Block (0 - unknown, 1 - Nonmetal, 2 - Nobel Gas, 3 - Transitional Metal, 4 - Alkali Metal, 5 - Alkaline Earth Metal, 6 - Post-transition Metal, 7 - Metalloid, 8 - Halogen, 9 - Lanthanide, or 10 - Actinide): ", 0, 10));
-				}
 				break;
-				case 7:
-				{
-					element.meltingPoint = inputDouble("\n\tEnter a new Melting Point (K): ", true);
-				}
+				case 6:	// Standard State
+					element.standardState = static_cast<StandardState>(inputInteger("\n\tEnter the Standard State (0 - unknown, 1 - Gas, 2 - Liquid, or 3 - Solid): ", 0, 3));
 				break;
-				case 8: 
-				{
-					element.boilingPoint = inputDouble("\n\tEnter a new Boiling Point (K): ", true);
-				}
+				case 7:	// Melting Point
+					element.meltingPoint = inputDouble("\n\tEnter a new Melting Point (K): ");
 				break;
-				case 9: 
-				{
-					element.yearDiscovered = inputInteger("\n\tEnter a new Discovered Year: ", true);
-				}
+				case 8:	// Boiling Point
+					element.boilingPoint = inputDouble("\n\tEnter a new Boiling Point (K): ");
 				break;
-				case 10:
-				{
-					strncpy_s(element.Discoverers, inputString("\n\tEnter a new Discover(s): ", false).c_str(), 24);
-				}
+				case 9: // Year discoverd
+					element.yearDiscovered = inputInteger("\n\tEnter a new Discovered Year: ", 0, 9999);
+				break;
+				case 10:	// Discoverers
+					strncpy_s(element.Discoverers, inputString("\n\tEnter a new Discover(s): ", true).c_str(), 99);
 				break;
 				default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
 				}
@@ -194,9 +193,11 @@ void searchAndUpdateElement(fstream& file)
 			break;	// Stop searching after finding the first match.
 		}
 
+		// Index increment.
 		i++;
 	}
 
+	// If symbol is not found, display not found message
 	if (!found)
 	{
 		cout << "\n\tElement Symbol is not found!";
@@ -205,17 +206,24 @@ void searchAndUpdateElement(fstream& file)
 }
 
 
+// Precondition: a c-string and a string object
+// Postcondition: return true if two strings are the same (ignore case-sensitivity), otherwise, return false.
 bool strCompare(const char* str1, string str2)
 {
+	// Check length.
 	if (strlen(str1) != str2.length())
 		return false;
 
-	char temp[3];
+	// Define a temporary c-string object.
+	char temp[3]{};
 	temp[2] = '\0';
+
 
 	for (int i = 0; i < strlen(str1); i++)
 	{
+		// Convert all characters of str1 to uppercase and store in temporary c-string.
 		temp[i] = toupper(str1[i]);
+		// Convert all characters of str2 to uppercase.
 		str2[i] = toupper(str2[i]);
 	}
 
@@ -226,14 +234,16 @@ bool strCompare(const char* str1, string str2)
 }
 
 
+// Precondition: NA
+// Postcondition: return an integer.
 int updateSubmenu()
 {
 	cout << "\n\tEdit Element Properties Menu";
 	cout << "\n\t" << string(50, char(205));
 	cout << "\n\t 1. Atomic Number";
 	cout << "\n\t 2. Symbol";
-	cout << "\n\t 3. Atomic Mass";
-	cout << "\n\t 4. Name";
+	cout << "\n\t 3. Name";
+	cout << "\n\t 4. Atomic Mass";
 	cout << "\n\t 5. Chemical Group Block";
 	cout << "\n\t 6. Standard State";
 	cout << "\n\t 7. Melting Point";
@@ -247,6 +257,4 @@ int updateSubmenu()
 
 	return inputInteger("\n\n\tOption: ", -1, 11);
 }
-
-
 

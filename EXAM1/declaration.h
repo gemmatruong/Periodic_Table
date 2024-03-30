@@ -81,7 +81,7 @@ void input(ChemistryElement* periodicTable, int i);
 string inputName(char* currentName);
 string inputSymbol(char* currentSymbol);
 string inputDiscoverers(char* currentName);
-void writeIntoFile(vector<ChemistryElement*>& table);
+void writeIntoFile(vector<ChemistryElement*>&table);
 char menuOption();
 
 //this should just return a string to make the output function still functional
@@ -89,6 +89,8 @@ char menuOption();
 string getChemicalGroup(int);
 // returns the standard state name instead of an integer.
 string getStandardState(int);
+
+
 //binary file functions
 void BinaryMenu();
 // read data from a file and display all the content.

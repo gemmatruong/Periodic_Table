@@ -175,7 +175,7 @@ void output(ChemistryElement* element, int i) {
 	cout << setw(30) << left << "\n\tName" << ": " << element->name;
 	cout << setw(30) << left << "\n\tAtomic mass" << ": " << element->atomicMass << " u";
 	cout << setw(30) << left << "\n\tChemical Group block" << ": " << getChemicalGroup(element->chemicalGroupBlock);
-	cout << setw(30) << left << "\n\tStandar state" << ": " << getStandardState(element->standardState);
+	cout << setw(30) << left << "\n\tStandard state" << ": " << getStandardState(element->standardState);
 
 	cout << fixed << showpoint << setprecision(2);
 	cout << setw(30) << left << "\n\tMelting point" << ": " << (element->meltingPoint - 273.15) << " \370C (" << element->meltingPoint << " K)";
@@ -196,10 +196,10 @@ void input(ChemistryElement* periodicTable, int size)
 		strncpy_s(periodicTable[i].name, inputString("\n\tName: ", false).c_str(), 24);
 		periodicTable[i].standardState = static_cast<StandardState>(inputInteger("\n\tEnter the Standard State (0 - unknown, 1 - Gas, 2 - Liquid, or 3 - Solid): ", 0, 3));
 		periodicTable[i].chemicalGroupBlock = static_cast<ChemicalGroupBlock>(inputInteger("\n\tEnter the Chemical Group Block (0 - unknown, 1 - Nonmetal, 2 - Nobel Gas, 3 - Transitional Metal, 4 - Alkali Metal, 5 - Alkaline Earth Metal, 6 - Post-transition Metal, 7 - Metalloid, 8 - Halogen, 9 - Lanthanide, or 10 - Actinide): ", 0, 10));
-		periodicTable[i].meltingPoint = inputDouble("\n\tMelting point: ", true);
-		periodicTable[i].boilingPoint = inputDouble("\n\tBoiling Point: ", true);
-		periodicTable[i].yearDiscovered = inputInteger("\n\tYear discovered: ", true);
-		strncpy_s(periodicTable[i].Discoverers, inputString("\n\tDiscorvers: ", false).c_str(), 24);
+		periodicTable[i].meltingPoint = inputDouble("\n\tMelting point: ");
+		periodicTable[i].boilingPoint = inputDouble("\n\tBoiling Point: ");
+		periodicTable[i].yearDiscovered = inputInteger("\n\tYear discovered: ", 0, 9999);
+		strncpy_s(periodicTable[i].Discoverers, inputString("\n\tDiscorvers: ", true).c_str(), 99);
 		cout << '\n';
 	}
 }

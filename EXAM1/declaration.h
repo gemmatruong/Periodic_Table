@@ -74,16 +74,21 @@ enum StandardState
 	SOLID
 };
 
-
 //menu
-void output(ChemistryElement* periodicTable, int size);
-void input(ChemistryElement* periodicTable, int size);
+//set the index to -1 to not output the 
+void output(ChemistryElement* periodicTable, int i);
+void input(ChemistryElement* periodicTable, int i);
+string inputName(char* currentName);
+string inputSymbol(char* currentSymbol);
+string inputDiscoverers(char* currentName);
+void writeIntoFile(vector<ChemistryElement*>& table);
 char menuOption();
-// display the chemical group name instead of an integer.
-void displayChemicalGroup(int);
-// display the standard state name instead of an integer.
-void displayStandardState(int);
 
+//this should just return a string to make the output function still functional
+// reteurns the chemical group name instead of an integer.
+string getChemicalGroup(int);
+// returns the standard state name instead of an integer.
+string getStandardState(int);
 //binary file functions
 void BinaryMenu();
 // read data from a file and display all the content.
@@ -95,16 +100,18 @@ int updateSubmenu();
 // compare a c-string and a string object.
 bool strCompare(const char*, string);
 
-//vector array
-void vectorMenu();
 //reads a binary file and stores the data in a vector of pointers
-void readAndStore(vector<ChemistryElement*>& table);
+string readAndStore(vector<ChemistryElement*>& table);
 //displays all the data from the vector
 void display(vector<ChemistryElement*>& table);
 //gets the pointer to an element in the vector
 ChemistryElement* getElement(vector<ChemistryElement*>& table);
 //creates a string object containning the data from str in uppercase letters
 string copyToUpper(char* str);
+//recives a pointer to an element, returns the same pointer if no changes/ returns a updated pointer with the changes
+void editElement(ChemistryElement* el);
+//vector array
+void vectorMenu();
 
 //dinamic array
 void dinamicArrayMenu();

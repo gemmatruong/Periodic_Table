@@ -2,11 +2,10 @@
 //here goes the code for the vector part
 #include "declaration.h"
 
-ChemistryElement* editElement(ChemistryElement* el);
-
 void vectorMenu()
 {
 	vector<ChemistryElement*> Table;
+	string currentFile = "";
 	ChemistryElement* temp = nullptr;
 	do
 	{
@@ -37,7 +36,8 @@ void vectorMenu()
 		{
 		case 0: return;
 		case 1://read and store
-			readAndStore(Table);
+			readAndStore(Table); 
+			if(!Table.empty())Table.pop_back();
 			break;
 		case 2://Display
 			display(Table);
@@ -51,12 +51,11 @@ void vectorMenu()
 			else {
 				output(temp, 1);
 				cout << '\n';
-				temp = editElement(temp);
+				editElement(temp);
 			}
-			temp = nullptr;
 			break;
 		case 4://write into the binary file 
-
+			writeIntoFile(Table,currentFile);
 			break;
 		default: cout << "\n\tERROR - Invalid option. Please re-enter.\n"; break;
 		}
@@ -64,6 +63,35 @@ void vectorMenu()
 		cout << '\n';
 		system("pause");
 	} while (true);
+	return;
+}
+
+
+void writeIntoFile(vector<ChemistryElement*>& table, string currentFile)
+{
+	do
+	{
+		cout << "\n\tWrite into a file";
+		cout << "\n\t" << string(75, char(205));
+		cout << "\n\tA. Write elements in the current file? ("<<currentFile+") ";
+		cout << "\n\tB. Write elements in a new file";
+		cout << "\n\t" << string(75, char(196));
+		cout << "\n\tX. return to main menu";
+		cout << "\n\t" << string(75, char(205));
+		
+		switch (inputChar("\n\toption: "))
+		{
+		case 'X': return;
+		case 'A'://store in current file
+
+			break;
+		case 'B'://new file
+
+			break;
+		default: cout << "\n\tERROR - Invalid option. Please re-enter.\n"; break;
+		}
+	} while (true);
+
 	return;
 }
 
@@ -77,10 +105,11 @@ string copyToUpper(char* str) {
 	return cpy;
 }
 
-void readAndStore(vector<ChemistryElement*>& table)
+string readAndStore(vector<ChemistryElement*>& table)
 {
 	string fileName;
 	fileName = checkFileName();
+	if (fileName == "-1") return "-1";
 
 	fstream file;
 	file.open(fileName, ios::in | ios::binary);
@@ -88,7 +117,7 @@ void readAndStore(vector<ChemistryElement*>& table)
 	if (file.fail())
 	{
 		cout << "\n\t";
-		return;
+		return "-1";
 	}
 
 	while (file)
@@ -99,7 +128,7 @@ void readAndStore(vector<ChemistryElement*>& table)
 		//delete temp;
 	}
 	cout << "\n\tCompleted read binary data from the file, unsorted.dat, and stored into the unsorted vector array";
-	return;
+	return fileName;
 }
 
 void display(vector<ChemistryElement*>& table)
@@ -114,8 +143,6 @@ void display(vector<ChemistryElement*>& table)
 
 ChemistryElement* getElement(vector<ChemistryElement*>& table)
 {
-	ChemistryElement* element = nullptr;
-
 	string name = inputString("Enter an Element name to search and update: ", false);
 	transform(name.begin(), name.end(), name.begin(), ::toupper);
 
@@ -129,53 +156,111 @@ ChemistryElement* getElement(vector<ChemistryElement*>& table)
 		}
 	}
 	//its a linear search because the array is small, binary search is not nesesary
-	return element;
-}
-
-ChemistryElement* editElement(ChemistryElement* el)
-{
-	ChemistryElement cpy = *el;
-
-	switch (updateSubmenu())
-	{
-	case -1:
-		cout << "\n\t Element has NOT been edited/updated from the vector array.\n";
-		return el;
-		break;
-	case 0:
-		cout << "\n\tElement has been edited/updated from the vector array.";
-		break;
-	case 1://Atomic Number
-		cpy.atomicNumber = inputInteger("\n\tEnter the new Atomic Number",false);
-		break;
-	case 2://Symbol
-		
-		break;
-	case 3://Name
-		break;
-	case 4://Atomic Mass
-		cpy.atomicMass = inputDouble("\n\tEnter the new Atomic Mass", false);
-		break;
-	case 5://Chemical Group Block
-		cpy.atomicNumber = inputInteger("\n\tEnter the new Atomic Number", false);
-		break;
-	case 6://Standard State
-		break;
-	case 7://Melting Point
-		cpy.atomicNumber = inputInteger("\n\tEnter the new Atomic Number", false);
-		break;
-	case 8://Boiling Point
-		cpy.atomicNumber = inputInteger("\n\tEnter the new Atomic Number", false);
-		break;
-	case 9://Discovered Year
-		break;
-	case 10://Discovered By
-		break;
-	default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
-	}
-
-
 	return nullptr;
 }
 
-string inputSymbol();
+void editElement(ChemistryElement* el)
+{
+	ChemistryElement cpy = *el;
+
+	do
+	{
+		cls();
+		output(&cpy,-1);
+		switch (updateSubmenu())
+		{
+		case -1:
+			cout << "\n\t Element has NOT been edited/updated from the vector array.\n";
+			return;
+		case 0:
+			cout << "\n\tElement has been edited/updated from the vector array.";
+			*el = cpy;
+			return ;
+		case 1://Atomic Number
+			cpy.atomicNumber = inputInteger("\n\tEnter the new Atomic Number: ", true);
+			break;
+		case 2://Symbol
+			strncpy_s(cpy.symbol, inputSymbol(cpy.symbol).c_str(), 3);
+			break;
+		case 3://Name
+			strncpy_s(cpy.name, inputName(cpy.name).c_str(), 24);
+			break;
+		case 4://Atomic Mass
+			cpy.atomicMass = inputDouble("\n\tEnter the new Atomic Mass: ", true);
+			break;
+		case 5://Chemical Group Block
+			cpy.chemicalGroupBlock = static_cast<ChemicalGroupBlock>(inputInteger("\n\tEnter the Chemical Group Block (0 - unknown, 1 - Nonmetal, 2 - Nobel Gas, 3 - Transitional Metal, 4 - Alkali Metal, 5 - Alkaline Earth Metal, 6 - Post-transition Metal, 7 - Metalloid, 8 - Halogen, 9 - Lanthanide, or 10 - Actinide): ", 0, 10));
+			break;
+		case 6://Standard State
+			cpy.standardState = static_cast<StandardState>(inputInteger("\n\tEnter the Standard State (0 - unknown, 1 - Gas, 2 - Liquid, or 3 - Solid): ", 0, 3));
+			break;
+		case 7://Melting Point
+			cpy.meltingPoint = inputDouble("\n\tEnter the new Melting point: ");
+			break;
+		case 8://Boiling Point
+			cpy.boilingPoint = inputDouble("\n\tEnter the new Boiling Point: ");
+			break;
+		case 9://Discovered Year
+			cpy.yearDiscovered = inputInteger("\n\tEnter the new Atomic Number: ", 0, 9999);
+			break;
+		case 10://Discovered By
+			strncpy_s(cpy.Discoverers, inputString("\n\tEnter a new Discover(s): ",true).c_str(), 100);
+			break;
+		default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
+		}
+	} while (true);
+
+	return;
+}
+
+string inputDiscoverers(char* currentName) 
+{
+	string name = inputString("\n\tEnter the new name: ", false);
+
+	if (name.length() > 100)
+	{
+		cout << "\n\tInvalid name";
+		name = string(currentName);
+		return name;
+	}
+
+	cout << "\n\tName of discoveres correctly updated ";
+
+
+	return name;
+}
+
+string inputName(char* currentName) 
+{
+	string name = inputString("\n\tEnter the new name: ", false);
+
+	if (name.length() > 24)
+	{
+		cout << "\n\tInvalid name";
+		name = string(currentName);
+		return name;
+	}
+
+	cout << "\n\tName correctly updated ";
+
+
+	return name;
+}
+
+string inputSymbol(char* currentSymbol) 
+{
+	
+	string symbol = inputString("\n\tEnter the new symbol: ", false);
+
+	if (symbol.length() > 3)
+	{
+		cout << "\n\tInvalid symbol";
+		symbol = string(currentSymbol);
+		return symbol;
+	}
+
+	cout << "\n\tSymbol correctly updated ";
+
+	
+	return symbol;
+}

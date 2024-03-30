@@ -93,7 +93,7 @@ char menuOption()
 	return toupper(inputChar("\n\tOption: ", "ABCR"));
 }
 
-void displayChemicalGroup(int number)
+string getChemicalGroup(int number)
 {
 	string group;
 
@@ -136,10 +136,10 @@ void displayChemicalGroup(int number)
 		group = "Invalid";
 		break;
 	}
-	cout << setw(30) << left << "\n\tChemical Group Block" << ": " << group;
+	return group;
 }
 
-void displayStandardState(int number)
+string getStandardState(int number)
 {
 	string standardState;
 
@@ -159,12 +159,14 @@ void displayStandardState(int number)
 		break;
 	}
 
-	cout << setw(30) << left << "\n\tStandard State" << ": " << standardState;
+	return standardState;
 
 }
 
+//to keep consistency we use this function:
 void output(ChemistryElement* element, int i) {
-	cout << "\n\tELEMENT #" << i;
+	if (i == -1) cout << "\n\tELEMENT #" << i;
+	
 	cout << "\n\t" << string(50, char(196));
 	cout << setw(30) << left << "\n\tAtomic Number" << ": " << element->atomicNumber;
 
@@ -172,8 +174,8 @@ void output(ChemistryElement* element, int i) {
 	cout << setw(30) << left << "\n\tSymbol" << ": " << element->symbol;
 	cout << setw(30) << left << "\n\tName" << ": " << element->name;
 	cout << setw(30) << left << "\n\tAtomic mass" << ": " << element->atomicMass << " u";
-	cout << setw(30) << left << "\n\tChemical Group block" << ": " << element->chemicalGroupBlock;
-	cout << setw(30) << left << "\n\tStandar state" << ": " << element->standardState;
+	cout << setw(30) << left << "\n\tChemical Group block" << ": " << getChemicalGroup(element->chemicalGroupBlock);
+	cout << setw(30) << left << "\n\tStandar state" << ": " << getStandardState(element->standardState);
 
 	cout << fixed << showpoint << setprecision(2);
 	cout << setw(30) << left << "\n\tMelting point" << ": " << (element->meltingPoint - 273.15) << " \370C (" << element->meltingPoint << " K)";
@@ -184,8 +186,6 @@ void output(ChemistryElement* element, int i) {
 
 	return;
 }
-
-
 
 void input(ChemistryElement* periodicTable, int size)
 {

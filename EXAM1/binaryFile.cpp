@@ -120,8 +120,6 @@ void searchAndUpdateElement(fstream& file)
 	// Set the reading position at the beginning of the file.
 	file.seekg(0, ios::beg);
 
-	// Initialize the index.
-	int i = 0;
 
 	// Use while loop to read until the end of the file
 	while (file.read(reinterpret_cast<char*> (&element), sizeof(element)))
@@ -131,9 +129,11 @@ void searchAndUpdateElement(fstream& file)
 		{
 			do
 			{
+				system("cls");
+
 				found = true;
 
-				output(&element, i);
+				output(&element, -1);
 
 				// Display a submenu allowing to choose what kind of information needs updating.
 				switch (updateSubmenu())
@@ -157,7 +157,7 @@ void searchAndUpdateElement(fstream& file)
 				}
 				break;
 				case 1:	// Atomic Number
-					element.atomicNumber = inputInteger("\n\tEnter a new atomic Number: ", true);
+					element.atomicNumber = inputInteger("\n\tEnter a new atomic Number: ", 1, 118);
 				break;
 				case 2:	// Symbol
 					strncpy_s(element.symbol, inputString("\n\tEnter a new symbol: ", false).c_str(), 2);
@@ -175,10 +175,10 @@ void searchAndUpdateElement(fstream& file)
 					element.standardState = static_cast<StandardState>(inputInteger("\n\tEnter the Standard State (0 - unknown, 1 - Gas, 2 - Liquid, or 3 - Solid): ", 0, 3));
 				break;
 				case 7:	// Melting Point
-					element.meltingPoint = inputDouble("\n\tEnter a new Melting Point (K): ");
+					element.meltingPoint = inputDouble("\n\tEnter a new Melting Point (K): ", true);
 				break;
 				case 8:	// Boiling Point
-					element.boilingPoint = inputDouble("\n\tEnter a new Boiling Point (K): ");
+					element.boilingPoint = inputDouble("\n\tEnter a new Boiling Point (K): ", true);
 				break;
 				case 9: // Year discoverd
 					element.yearDiscovered = inputInteger("\n\tEnter a new Discovered Year: ", 0, 9999);
@@ -193,8 +193,6 @@ void searchAndUpdateElement(fstream& file)
 			break;	// Stop searching after finding the first match.
 		}
 
-		// Index increment.
-		i++;
 	}
 
 	// If symbol is not found, display not found message
@@ -255,6 +253,6 @@ int updateSubmenu()
 	cout << "\n\t 0. Committing the updates and return";
 	cout << "\n\t" << string(50, char(205));
 
-	return inputInteger("\n\n\tOption: ", -1, 11);
+	return inputInteger("\n\n\tOption: ", -1, 10);
 }
 

@@ -1,5 +1,6 @@
 #include "declaration.h"
 
-void dinamicArrayMenu() {
-
+void dinamicArrayMenu() 
+{
+	return;
 }

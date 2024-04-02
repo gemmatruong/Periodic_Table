@@ -89,6 +89,8 @@ char menuOption();
 string getChemicalGroup(int);
 // returns the standard state name instead of an integer.
 string getStandardState(int);
+
+
 //binary file functions
 void BinaryMenu();
 // read data from a file and display all the content.

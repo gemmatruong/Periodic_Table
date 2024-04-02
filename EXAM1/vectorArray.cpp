@@ -1,7 +1,6 @@
 //made by: Armando Orozco
 //here goes the code for the vector part
 #include "declaration.h"
-void clean(vector<ChemistryElement*>& Table);
 
 void vectorMenu()
 {

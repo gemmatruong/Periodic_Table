@@ -38,7 +38,7 @@ void dinamicArrayMenu()
 		// Use switch statement to get option from user.
 		switch (inputInteger("\n\tOption: ", 0, 4))
 		{
-		case 0: file.close(); delete[] elements; return;
+		case 0: delete[] elements; return;
 		case 1:
 		{
 			// Get file name.
@@ -63,39 +63,27 @@ void dinamicArrayMenu()
 			selectionSort(elements, ELEMENTS_SIZE);
 
 			cout << "\n\tFILE READ.";
+			file.close(); //file should be close every time
 		}
 		break;
 		case 2:
 		{
-			// Check valid file.
-			if (!file.is_open())
+			//// Check valid file.
+			//if (!file.is_open())
 
-			{
-				cout << "\n\tERROR: binary file, " << filename <<
+			//{
+			//	cout << "\n\tERROR: binary file, " << filename <<
 
-					", cannot be found.\n\n";
-				break;
-			}
-			file.clear();
-			file.seekg(ios::beg);
+			//		", cannot be found.\n\n";
+			//	break;
+			////}
+			//file.clear();
+			//file.seekg(ios::beg);
+			//no need to do that stuff, need to explain these
+
 			for (int i = 0; i < ELEMENTS_SIZE; i++)
 			{
-				if (i != -1) 
-					cout << "\n\tELEMENT #" << i;
-				cout << "\n\t" << string(50, char(196));
-				cout << setw(30) << left << "\n\tAtomic Number" << ": " << elements[i].atomicNumber;
-				cout << fixed << showpoint << setprecision(4);
-				cout << setw(30) << left << "\n\tSymbol" << ": " << elements[i].symbol;
-				cout << setw(30) << left << "\n\tName" << ": " << elements[i].name;
-				cout << setw(30) << left << "\n\tAtomic mass" << ": " << elements[i].atomicMass << " u";
-				cout << setw(30) << left << "\n\tChemical Group block" << ": " << getChemicalGroup(elements[i].chemicalGroupBlock);
-				cout << setw(30) << left << "\n\tStandard state" << ": " << getStandardState(elements[i].standardState);
-				cout << fixed << showpoint << setprecision(2);
-				cout << setw(30) << left << "\n\tMelting point" << ": " << (elements[i].meltingPoint - 273.15) << " \370C (" << elements[i].meltingPoint << " K)";
-				cout << setw(30) << left << "\n\tBoiling Point" << ": " << (elements[i].boilingPoint - 273.15) << " \370C (" << elements[i].boilingPoint << " K)";
-				cout << setw(30) << left << "\n\tYear discovered" << ": " << elements[i].yearDiscovered;
-				cout << setw(30) << left << "\n\tDiscorver by" << ": " << elements[i].Discoverers;
-				cout << '\n';
+				output(elements + 1, i+1);//using function that we already did to improve code readeability 
 			}
 		}
 		break;

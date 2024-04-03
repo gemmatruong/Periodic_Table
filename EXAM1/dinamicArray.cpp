@@ -54,9 +54,7 @@ void dinamicArrayMenu()
 			}
 			for (int i = 0; i < ELEMENTS_SIZE; i++)
 			{
-				file.read(reinterpret_cast<char*>(&elements[i]),
-
-					sizeof(ChemistryElement));
+				file.read(reinterpret_cast<char*>(&elements[i]),sizeof(ChemistryElement));
 			}
 			//TODO: HERE YOU CALL THE FUNCTION That sorts by Atomic number using "select sort"
 
@@ -89,25 +87,30 @@ void dinamicArrayMenu()
 		break;
 		case 3:
 		{
-			string filename = "UNSORTED.dat";
-			fstream file;
-			file.open(filename, ios::in | ios::out | ios::binary);
+			
+
+
+			//theres no need to open the file again, you already have your data in the 
+			//string filename = "UNSORTED.dat";
+			//fstream file;
+			//file.open(filename, ios::in | ios::out | ios::binary);
 
 			// Check valid file.
-			if (!file)
-			{
-				cout << "\n\tERROR: binary file, " << filename << ", cannot be found.\n\n";
-			}
+			//if (!file)
+			//{
+				//cout << "\n\tERROR: binary file, " << filename << ", cannot be found.\n\n";
+			//}
 
 			// Call function to search by element symbol and update if needed.
-			searchByAtomicNum(file);
+			//searchByAtomicNum(file);
 
 			// Close the file
-			file.close();
+			//file.close();
 		}
 		break;
 		case 4:
 		{
+
 		}
 		break;
 		default: cout << "\n\tERROR - Invalid option. Please re - enter."; break;
@@ -115,6 +118,7 @@ void dinamicArrayMenu()
 		system("pause");
 	} while (true);
 }
+
 // FUNCTION THAT SORTS
 void selectionSort(ChemistryElement* elements, int size)
 {
@@ -134,28 +138,6 @@ void selectionSort(ChemistryElement* elements, int size)
 		elements[minIndex] = elements[i];
 		elements[i] = temp;
 	}
-}
-
-int subMenu()
-{
-	cout << "\n\tEdit Element Properties Menu";
-	cout << "\n\t" << string(50, char(205));
-	cout << "\n\t 1. Atomic Number";
-	cout << "\n\t 2. Symbol";
-	cout << "\n\t 3. Name";
-	cout << "\n\t 4. Atomic Mass";
-	cout << "\n\t 5. Chemical Group Block";
-	cout << "\n\t 6. Standard State";
-	cout << "\n\t 7. Melting Point";
-	cout << "\n\t 8. Boiling Point";
-	cout << "\n\t 9. Discovered Year";
-	cout << "\n\t10. Discovered By";
-	cout << "\n\t" << string(50, char(196));
-	cout << "\n\t-1. return without committing the updates";
-	cout << "\n\t 0. Committing the updates and return";
-	cout << "\n\t" << string(50, char(205));
-
-	return inputInteger("\n\n\tOption: ", -1, 10);
 }
 
 // Precondition: a valid file streaming object

@@ -156,6 +156,7 @@ void display(vector<ChemistryElement*>& table)
 	return;
 }
 
+//get an element by name
 ChemistryElement* getElement(vector<ChemistryElement*>& table)
 {
 	string name = inputString("Enter an Element name to search and update: ", false);
@@ -185,10 +186,10 @@ void editElement(ChemistryElement* el)
 		switch (updateSubmenu())
 		{
 		case -1:
-			cout << "\n\t Element has NOT been edited/updated from the vector array.\n";
+			cout << "\n\t Element has NOT been edited/updated.\n";
 			return;
 		case 0:
-			cout << "\n\tElement has been edited/updated from the vector array.";
+			cout << "\n\tElement has been edited/updated.\n";
 			*el = cpy;
 			return ;
 		case 1://Atomic Number
@@ -224,7 +225,6 @@ void editElement(ChemistryElement* el)
 		default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
 		}
 	} while (true);
-
 	return;
 }
 

@@ -1,7 +1,7 @@
 #include "declaration.h"
 #include <fstream>
 
-//created by Byron I. & David G.
+//created by Byron I., David G. , Armando Orozco &    
 void dinamicArrayMenu()
 {
 	const int ELEMENTS_SIZE = 118;
@@ -10,6 +10,10 @@ void dinamicArrayMenu()
 	string filename;
 	int elementNum;
 	fstream file;
+
+	vector<ChemistryElement*> searchQ;
+	int temp = 0;
+
 	do
 	{
 		system("cls");
@@ -41,7 +45,8 @@ void dinamicArrayMenu()
 		case 0: delete[] elements; return;
 		case 1:
 		{
-			// Get file name.
+			//created by Byron I. & David G
+			//Get file name.
 			filename = inputString("\n\tEnter the binary chemistry data file(ex: UNSORTED.DAT) : ", false);
 
 			// Opens file then reads the unsorted.
@@ -66,52 +71,60 @@ void dinamicArrayMenu()
 		break;
 		case 2:
 		{
-			//// Check valid file.
-			//if (!file.is_open())
-
-			//{
-			//	cout << "\n\tERROR: binary file, " << filename <<
-
-			//		", cannot be found.\n\n";
-			//	break;
-			////}
-			//file.clear();
-			//file.seekg(ios::beg);
-			//no need to do that stuff, need to explain these
-
+			//created by Armando Orozco
 			for (int i = 0; i < ELEMENTS_SIZE; i++)
 			{
-				output(&elements[i], i + 1);//using function that we already did to improve code readeability 
+				output(&elements[i], i + 1);
 			}
 		}
 		break;
 		case 3:
 		{
+			//created by Armando Orozco
 			//TODO: check if the atomic numbers are equal
 			elementNum = inputInteger("\n\tEnter the atomic number of the element: ", 1, ELEMENTS_SIZE);
-			editElement(&elements[elementNum - 1]);
 
-			selectionSort(elements, ELEMENTS_SIZE);
+			//linear search
+			for (int i = 0; i < ELEMENTS_SIZE; i++)
+			{
+				//if theres more, add to the search queue
+				if (elements[i].atomicNumber == elementNum)//found
+				{
+					searchQ.push_back(&elements[i]);
+				}
+			}
 
-			//theres no need to open the file again, you already have your data in the 
-			//string filename = "UNSORTED.dat";
-			//fstream file;
-			//file.open(filename, ios::in | ios::out | ios::binary);
+			if (searchQ.empty())//if theres nothing in the queue, then:
+			{
+				cout << "\n\tatomic number not found, please try again\n";
+				searchQ.clear();
+				break;
+			}
+			else
+			{
+				if (searchQ.size() > 1)//found more than one
+				{
+					cout << "\n\tVarious elements had been found with the same atomic number \n";
+					for (int i = 0; i < searchQ.size(); i++)
+					{
+						cout << "\n\t" << i << " " << searchQ[i]->name;
+					}
+					temp = inputInteger("\n\tChoose the element to edit ", 0, int(searchQ.size()) );
+					editElement(searchQ[temp]);
+					selectionSort(elements, ELEMENTS_SIZE);//u[date the array
+				}
+				else if(searchQ.size()==1) //found only one
+				{
+					editElement(searchQ[0]);
 
-			// Check valid file.
-			//if (!file)
-			//{
-				//cout << "\n\tERROR: binary file, " << filename << ", cannot be found.\n\n";
-			//}
+					selectionSort(elements, ELEMENTS_SIZE);//u[date the array
 
-			// Call function to search by element symbol and update if needed.
-			//searchByAtomicNum(file);
-
-			// Close the file
-			//file.close();
+				}
+			}
+			searchQ.clear();
 		}
 		break;
-		case 4:
+		case 4://created by 
 		{
 
 		}

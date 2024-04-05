@@ -117,3 +117,9 @@ void vectorMenu();
 
 //dinamic array
 void dinamicArrayMenu();
+//sorts dynamic objects by atomic number
+void selectionSort(ChemistryElement* el, int size);
+//sub-menu to update elements 
+int subMenu();
+//allow to update dataand write back to the file using atomic number
+void searchByAtomicNum(fstream&);

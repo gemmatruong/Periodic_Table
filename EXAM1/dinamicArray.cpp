@@ -1,7 +1,9 @@
 #include "declaration.h"
 #include <fstream>
 
-//created by Byron I., David G. , Armando Orozco &    
+
+//created by Byron I. & David G. Armando Orozco & Thi Truong
+
 void dinamicArrayMenu()
 {
 	const int ELEMENTS_SIZE = 118;
@@ -61,12 +63,14 @@ void dinamicArrayMenu()
 			{
 				file.read(reinterpret_cast<char*>(&elements[i]),sizeof(ChemistryElement));
 			}
-			//TODO: HERE YOU CALL THE FUNCTION That sorts by Atomic number using "select sort"
 
+			// Sort the array
 			selectionSort(elements, ELEMENTS_SIZE);
 
-			cout << "\n\tFILE READ.";
-			file.close(); //file should be close every time
+			cout << "\n\tCompleted read binary data from file, " << filename << ", and stored into the SORTED dynamic array.\n";
+			
+			// Close the file
+			file.close(); 
 		}
 		break;
 		case 2:
@@ -126,13 +130,17 @@ void dinamicArrayMenu()
 		break;
 		case 4://created by 
 		{
-
+			writeToFile(elements, ELEMENTS_SIZE);
+			delete[] elements;
+			return;
 		}
 		break;
 		default: cout << "\n\tERROR - Invalid option. Please re - enter."; break;
 		}
 		system("pause");
 	} while (true);
+
+	delete[] elements;
 }
 
 // FUNCTION THAT SORTS
@@ -156,101 +164,23 @@ void selectionSort(ChemistryElement* elements, int size)
 	}
 }
 
-// Precondition: a valid file streaming object
-// Postcondition: Search and update the record of elements.
-//void searchByAtomicNum(fstream& file)
-//{
-//	// Define a structured variable
-//	ChemistryElement element;
-//
-//	// Get the symbol to search.
-//	int searchSymbol = inputInteger("\n\tEnter an Element Atomic Number to be searched and updated: ", false);
-//
-//	// Initialize a bool variable to flag when symbol is found.
-//	bool found = false;
-//
-//	// Set the reading position at the beginning of the file.
-//	file.seekg(0, ios::beg);
-//
-//
-//	// Use while loop to read until the end of the file
-//	while (file.read(reinterpret_cast<char*> (&element), sizeof(element)))
-//	{
-//		// If the searched symbol is found, display its info.
-//		if (element.atomicNumber, searchSymbol)
-//		{
-//			do
-//			{
-//				system("cls");
-//
-//				found = true;
-//
-//				output(&element, -1);
-//
-//				// Display a submenu allowing to choose what kind of information needs updating.
-//				switch (updateSubmenu())
-//				{
-//				case -1:	// Discharge changes
-//				{
-//					cout << "\n\tElement has NOT been edited / updated!\n\n";
-//					return;
-//				}
-//				case 0:	// Submit changes
-//				{
-//					// Move the writing position back to the position when the found record starts,
-//					// which means moving back sizeof(item) bytes from current position.
-//					file.seekp(-static_cast<long>(sizeof(element)), ios::cur);
-//
-//					// Update the record to the file.
-//					file.write(reinterpret_cast<char*>(&element), sizeof(element));
-//
-//					cout << "\n\tElement has been edited / updated!\n\n";
-//					return;
-//				}
-//				break;
-//				case 1:	// Atomic Number
-//					element.atomicNumber = inputInteger("\n\tEnter a new atomic Number: ", 1, 118);
-//					break;
-//				case 2:	// Symbol
-//					strncpy_s(element.symbol, inputString("\n\tEnter a new symbol: ", false).c_str(), 2);
-//					break;
-//				case 3:	// Name
-//					strncpy_s(element.name, inputString("\n\tEnter a new name: ", false).c_str(), 24);
-//					break;
-//				case 4:	// Mass
-//					element.atomicMass = inputDouble("\n\tEnter a new atomic mass: ", true);
-//					break;
-//				case 5:	// Chemical Group Block
-//					element.chemicalGroupBlock = static_cast<ChemicalGroupBlock>(inputInteger("\n\tEnter the Chemical Group Block (0 - unknown, 1 - Nonmetal, 2 - Nobel Gas, 3 - Transitional Metal, 4 - Alkali Metal, 5 - Alkaline Earth Metal, 6 - Post-transition Metal, 7 - Metalloid, 8 - Halogen, 9 - Lanthanide, or 10 - Actinide): ", 0, 10));
-//					break;
-//				case 6:	// Standard State
-//					element.standardState = static_cast<StandardState>(inputInteger("\n\tEnter the Standard State (0 - unknown, 1 - Gas, 2 - Liquid, or 3 - Solid): ", 0, 3));
-//					break;
-//				case 7:	// Melting Point
-//					element.meltingPoint = inputDouble("\n\tEnter a new Melting Point (K): ", true);
-//					break;
-//				case 8:	// Boiling Point
-//					element.boilingPoint = inputDouble("\n\tEnter a new Boiling Point (K): ", true);
-//					break;
-//				case 9: // Year discoverd
-//					element.yearDiscovered = inputInteger("\n\tEnter a new Discovered Year: ", 0, 9999);
-//					break;
-//				case 10:	// Discoverers
-//					strncpy_s(element.Discoverers, inputString("\n\tEnter a new Discover(s): ", true).c_str(), 99);
-//					break;
-//				default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
-//				}
-//			} while (true);
-//
-//			break;	// Stop searching after finding the first match.
-//		}
-//
-//	}
-//
-//	// If symbol is not found, display not found message
-//	if (!found)
-//	{
-//		cout << "\n\tElement Symbol is not found!";
-//		cout << "\n";
-//	}
-//}
+
+// Precondition: a valid array, an integer.
+// Postcondition: write data from an array to a file
+void writeToFile(ChemistryElement* arr, int size)
+{
+	// Get filename to write
+	string filename = inputString("\n\tEnter the name of the binary data file to write: ", false);
+
+	// Create a file streaming object
+	fstream outFile(filename, ios::out | ios::binary);
+
+	// Write all data from the array to the file
+	outFile.write(reinterpret_cast<char*>(arr), sizeof(ChemistryElement) * size);
+
+	// Flag writing successfully
+	cout << "\n\n\tCompleted writing data from the array to the  binary file, " << filename << "\n";
+
+	// Close the file
+	outFile.close();
+}

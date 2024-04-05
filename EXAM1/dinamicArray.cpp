@@ -1,7 +1,7 @@
 #include "declaration.h"
 #include <fstream>
 
-//created by Byron I. & David G.
+//created by Byron I. & David G & Thi Truong
 void dinamicArrayMenu()
 {
 	const int ELEMENTS_SIZE = 118;

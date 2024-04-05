@@ -75,7 +75,7 @@ enum StandardState
 };
 
 //menu
-//set the index to -1 to not output the 
+//set the index to -1 to not output the Ordinal numbers of element.
 void output(ChemistryElement* periodicTable, int i);
 void input(ChemistryElement* periodicTable, int i);
 string inputName(char* currentName);

@@ -2,8 +2,11 @@
 #include"declaration.h"
 #include <fstream>
 
-void BinaryMenu() 
+void BinaryMenu()
 {
+	// A boolean variable set to be false, true when the file has been opened.
+	bool fileOpened = false;
+
 	do
 	{
 		system("cls");
@@ -47,32 +50,42 @@ void BinaryMenu()
 			{
 				cout << "\n\tERROR: binary file, " << filename << ", cannot be found.\n\n";
 			}
+			else
+			{
+				// Call function to display all Elements.
+				allElementsDisplay(infile);
+			}
 
-			// Call function to display all Elements.
-			allElementsDisplay(infile);
-			
+			fileOpened = true;
+
 			// Close the file
 			infile.close();
 		}
 		break;
 		case 2: 
 		{
-			// Declare the input file.
-			string filename = "UNSORTED.dat";
-			fstream file;
-			file.open(filename, ios::in | ios::out | ios::binary);
-
-			// Check valid file.
-			if (!file)
+			// Validates that step#1 has recognized the binary data file existed.
+			if (!fileOpened)
+				cout << "\n\tERROR: Binary file, UNKNOWN.DAT, cannot be found.\n";
+			else
 			{
-				cout << "\n\tERROR: binary file, " << filename << ", cannot be found.\n\n";
+				// Declare the input file.
+				string filename = "UNSORTED.dat";
+				fstream file;
+				file.open(filename, ios::in | ios::out | ios::binary);
+
+				// Check valid file.
+				if (!file)
+				{
+					cout << "\n\tERROR: binary file, " << filename << ", cannot be found.\n\n";
+				}
+
+				// Call function to search by element symbol and update if needed.
+				searchAndUpdateElement(file);
+
+				// Close the file
+				file.close();
 			}
-
-			// Call function to search by element symbol and update if needed.
-			searchAndUpdateElement(file);
-
-			// Close the file
-			file.close();
 		}
 		break;
 		default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
@@ -192,7 +205,6 @@ void searchAndUpdateElement(fstream& file)
 
 			break;	// Stop searching after finding the first match.
 		}
-
 	}
 
 	// If symbol is not found, display not found message

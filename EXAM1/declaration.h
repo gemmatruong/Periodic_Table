@@ -85,7 +85,7 @@ void writeIntoFile(vector<ChemistryElement*>& table, string currentFile);
 char menuOption();
 
 //this should just return a string to make the output function still functional
-// reteurns the chemical group name instead of an integer.
+// returns the chemical group name instead of an integer.
 string getChemicalGroup(int);
 // returns the standard state name instead of an integer.
 string getStandardState(int);
@@ -119,7 +119,8 @@ void vectorMenu();
 void dinamicArrayMenu();
 //sorts dynamic objects by atomic number
 void selectionSort(ChemistryElement* el, int size);
-//sub-menu to update elements 
-int subMenu();
-//allow to update dataand write back to the file using atomic number
+
+//allow to update data and write back to the file using atomic number
 void searchByAtomicNum(fstream&);
+// Write data from a dynamic allocated array to a file
+void writeToFile(ChemistryElement* arr, int size);

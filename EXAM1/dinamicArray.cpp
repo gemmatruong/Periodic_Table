@@ -56,12 +56,14 @@ void dinamicArrayMenu()
 			{
 				file.read(reinterpret_cast<char*>(&elements[i]),sizeof(ChemistryElement));
 			}
-			//TODO: HERE YOU CALL THE FUNCTION That sorts by Atomic number using "select sort"
 
+			// Sort the array
 			selectionSort(elements, ELEMENTS_SIZE);
 
-			cout << "\n\tFILE READ.";
-			file.close(); //file should be close every time
+			cout << "\n\tCompleted read binary data from file, " << filename << ", and stored into the SORTED dynamic array.\n";
+			
+			// Close the file
+			file.close(); 
 		}
 		break;
 		case 2:
@@ -113,13 +115,17 @@ void dinamicArrayMenu()
 		break;
 		case 4:
 		{
-
+			writeToFile(elements, ELEMENTS_SIZE);
+			delete[] elements;
+			return;
 		}
 		break;
 		default: cout << "\n\tERROR - Invalid option. Please re - enter."; break;
 		}
 		system("pause");
 	} while (true);
+
+	delete[] elements;
 }
 
 // FUNCTION THAT SORTS
@@ -241,3 +247,25 @@ void selectionSort(ChemistryElement* elements, int size)
 //		cout << "\n";
 //	}
 //}
+
+
+
+// Precondition: a valid array, an integer.
+// Postcondition: write data from an array to a file
+void writeToFile(ChemistryElement* arr, int size)
+{
+	// Get filename to write
+	string filename = inputString("\n\tEnter the name of the binary data file to write: ", false);
+
+	// Create a file streaming object
+	fstream outFile(filename, ios::out | ios::binary);
+
+	// Write all data from the array to the file
+	outFile.write(reinterpret_cast<char*>(arr), sizeof(ChemistryElement) * size);
+
+	// Flag writing successfully
+	cout << "\n\n\tCompleted writing data from the array to the  binary file, " << filename << "\n";
+
+	// Close the file
+	outFile.close();
+}

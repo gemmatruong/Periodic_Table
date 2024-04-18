@@ -66,7 +66,10 @@ void BinaryMenu()
 		{
 			// Validates that step#1 has recognized the binary data file existed.
 			if (!fileOpened)
-				cout << "\n\tERROR: Binary file, UNKNOWN.DAT, cannot be found.\n";
+			{
+				string filename = "UNKNOWN.DAT";
+				cout << "\n\tERROR: Binary file, " << filename << ", cannot be found.\n";
+			}
 			else
 			{
 				// Declare the input file.

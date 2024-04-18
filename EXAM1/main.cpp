@@ -1,6 +1,6 @@
 //Exam 1
 //main folder, the main menu of the program will be managed thru this file
-//contributors: Armando Orozco, Thi Truong, Byron Iriarte :)
+//contributors: Armando Orozco, Thi Truong, Byron Iriarte & David G :)
 
 #include"declaration.h"
 #include<iostream>
@@ -25,38 +25,6 @@ int main()
 
 	return EXIT_SUCCESS;
 
-	{
-
-
-		//int size = inputInteger("\n\tSpecify the number of elements", true);
-		//ChemistryElement* periodicTable = new ChemistryElement[size];
-
-		//fstream outfile;
-		//string fileN = inputString("\n\tEnter the binary file name to write: ",false) ;
-		//outfile.open(fileN, ios::out | ios::binary);
-
-		//input(periodicTable, size);
-		//outfile.write(reinterpret_cast<char*>(periodicTable), sizeof(ChemistryElement)*size);
-
-		//cout << "\n!!!FILE HAS BEEN WRITEN WITH THE NAME: "<<fileN;
-		//outfile.close();
-
-		//outfile.open(fileN, ios::in | ios::binary);
-		//
-		//ChemistryElement* newTable = new ChemistryElement[size];
-
-		//outfile.read(reinterpret_cast<char*>(newTable), sizeof(ChemistryElement) * size);
-
-		//output(newTable, size);
-		//outfile.close();
-
-		//
-		//delete[] periodicTable;
-		//delete[] newTable;
-		//BinaryMenu();
-		//vectorMenu();
-		//dinamicArrayMenu();
-	}
 }
 
 

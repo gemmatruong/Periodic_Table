@@ -5,7 +5,7 @@
 void vectorMenu()
 {
 	vector<ChemistryElement*> Table;
-	string currentFile = "";
+	string currentFile = "unkown";
 	ChemistryElement* temp = nullptr;
 	do
 	{
@@ -37,7 +37,7 @@ void vectorMenu()
 		case 0: 
 			return;
 		case 1://read and store
-			readAndStore(Table); 
+			currentFile = readAndStore(Table);
 			if(!Table.empty())Table.pop_back();
 			break;
 		case 2://Display
@@ -77,7 +77,7 @@ void writeIntoFile(vector<ChemistryElement*>& table, string currentFile)
 		cls();
 		cout << "\n\tWrite into a file";
 		cout << "\n\t" << string(75, char(205));
-		cout << "\n\tA. Write elements in the current file? ("<<currentFile+") ";
+		cout << "\n\tA. Write elements in the current file? (" << currentFile + ") ";
 		cout << "\n\tB. Write elements in a new file";
 		cout << "\n\t" << string(75, char(196));
 		cout << "\n\tX. return to vector menu";
@@ -105,6 +105,8 @@ void writeIntoFile(vector<ChemistryElement*>& table, string currentFile)
 			break;
 		default: cout << "\n\tERROR - Invalid option. Please re-enter.\n"; break;
 		}
+		cout << '\n';
+		system("pause");
 	} while (true);
 
 	return;
@@ -156,6 +158,7 @@ void display(vector<ChemistryElement*>& table)
 	return;
 }
 
+//get an element by name
 ChemistryElement* getElement(vector<ChemistryElement*>& table)
 {
 	string name = inputString("Enter an Element name to search and update: ", false);
@@ -185,10 +188,10 @@ void editElement(ChemistryElement* el)
 		switch (updateSubmenu())
 		{
 		case -1:
-			cout << "\n\t Element has NOT been edited/updated from the vector array.\n";
+			cout << "\n\t Element has NOT been edited/updated.\n";
 			return;
 		case 0:
-			cout << "\n\tElement has been edited/updated from the vector array.";
+			cout << "\n\tElement has been edited/updated.\n";
 			*el = cpy;
 			return ;
 		case 1://Atomic Number
@@ -216,7 +219,7 @@ void editElement(ChemistryElement* el)
 			cpy.boilingPoint = inputDouble("\n\tEnter the new Boiling Point: ");
 			break;
 		case 9://Discovered Year
-			cpy.yearDiscovered = inputInteger("\n\tEnter the new Atomic Number: ", 0, 9999);
+			cpy.yearDiscovered = inputInteger("\n\tEnter the new Year: ", 0, 9999);
 			break;
 		case 10://Discovered By
 			strncpy_s(cpy.Discoverers, inputString("\n\tEnter a new Discover(s): ",true).c_str(), 100);
@@ -224,7 +227,6 @@ void editElement(ChemistryElement* el)
 		default: cout << "\n\tERROR - Invalid option. Please re-enter."; break;
 		}
 	} while (true);
-
 	return;
 }
 

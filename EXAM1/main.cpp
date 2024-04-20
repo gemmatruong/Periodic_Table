@@ -1,6 +1,6 @@
 //Exam 1
 //main folder, the main menu of the program will be managed thru this file
-//contributors: Armando Orozco, Thi Truong, Byron Iriarte & David G :)
+//contributors: Armando Orozco, Thi Truong, Byron Iriarte & David G
 
 #include"declaration.h"
 #include<iostream>

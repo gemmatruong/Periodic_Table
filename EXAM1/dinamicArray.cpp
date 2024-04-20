@@ -115,7 +115,7 @@ void dinamicArrayMenu()
 					}
 					temp = inputInteger("\n\tChoose the element to edit ", 0, int(searchQ.size()) );
 					editElement(searchQ[temp]);
-					selectionSort(elements, ELEMENTS_SIZE);//u[date the array
+					selectionSort(elements, ELEMENTS_SIZE);//update the array
 				}
 				else if(searchQ.size()==1) //found only one
 				{

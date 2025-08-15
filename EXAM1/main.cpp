@@ -50,7 +50,7 @@ char menuOption()
 	cout << "\n\telements are arranged in order of their atomic numbers an approximate recurrence of their";
 	cout << "\n\tproperties is evident.";
 
-	cout << "\n\n\tCMPR121: Exam#1 - Periodic Table of Elements by Armando Orozco, Thi Truong, add your names (04/03/24)";
+	cout << "\n\n\tCMPR121: Exam#1 - Periodic Table of Elements by Armando Orozco, Thi Truong (04/03/24)";
 	cout << "\n\t" << string(90, char(205));
 	cout << "\n\tA. Advance Binary File Opertions (Chapter12 - 50 pts)";
 	cout << "\n\tB. Dynamic Allocate Array (Chapter9 - 25 pts)";
